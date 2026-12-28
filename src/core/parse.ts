@@ -9,8 +9,8 @@ export type ParseResult =
     };
 
 /**
- * Accepts DIMACS CNF ("p cnf n m", clauses ending in 0) or the short form "-2 3 4; 2 -3 -4".
- * In the short form, clauses are separated by ";" or line breaks and a trailing 0 is optional.
+ * accepts DIMACS CNF ("p cnf n m", clauses ending in 0) or the short form "-2 3 4; 2 -3 -4".
+ * in the short form, clauses are separated by ";" or line breaks and a trailing 0 is optional.
  */
 export function parseFormula(text: string, maxVars = 64): ParseResult {
   const lines = text

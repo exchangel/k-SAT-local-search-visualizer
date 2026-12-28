@@ -4,7 +4,7 @@ import { mixSeed, mulberry32 } from "../core/prng";
 import { compareParams } from "./compareParams";
 import type { CompareConfig, WorkerMsg } from "./protocol";
 
-// Typed loosely: the DOM and WebWorker libs cannot both be loaded in one tsconfig.
+// typed loosely: the DOM and WebWorker libs cannot both be loaded in one tsconfig.
 const ctx = self as unknown as {
   postMessage(m: WorkerMsg): void;
   onmessage: ((e: MessageEvent<CompareConfig>) => void) | null;
@@ -25,7 +25,7 @@ function run(cfg: CompareConfig): void {
   const params = compareParams(cfg);
   const ns: number[] = [];
   for (let n = cfg.nMin; n <= cfg.nMax; n += cfg.nStep) ns.push(n);
-  // An unsatisfiable formula is handled identically on every repetition, so one run suffices.
+  // an unsatisfiable formula is handled identically on every repetition, so one run suffices.
   const reps = cfg.instance === "unsat" ? 1 : cfg.reps;
   const active = (algo: AlgoId, n: number) => n <= cfg.maxN[algo];
   const total = ns.reduce(
@@ -42,7 +42,7 @@ function run(cfg: CompareConfig): void {
     );
     const abortedAll = new Map<AlgoId, number>();
     for (let rep = 0; rep < reps; rep++) {
-      // The same formula goes to every algorithm.
+      // the same formula goes to every algorithm.
       const rng = mulberry32(mixSeed(cfg.seed, n, rep, cfg.k));
       const formula =
         cfg.instance === "unsat"
@@ -73,7 +73,7 @@ function run(cfg: CompareConfig): void {
           abortedAll.set(algo, (abortedAll.get(algo) ?? 0) + 1);
       }
     }
-    // Counts only grow with n: once every repetition hit the budget, larger n would too.
+    // counts only grow with n: once every repetition hit the budget, larger n would too.
     for (const [algo, cnt] of abortedAll) if (cnt === reps) gaveUp.add(algo);
   }
   ctx.postMessage({

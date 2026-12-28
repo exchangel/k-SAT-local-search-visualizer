@@ -2,7 +2,7 @@
   "name": "ksat-local-search-visualizer",
   "version": "1.0.0",
   "private": true,
-  "description": "Interactive visualizer for the k-SAT local search algorithms of Schöning & Torán, Chapter 5.",
+  "description": "Watch k-SAT local search algorithms step by step.",
   "license": "MIT",
   "type": "module",
   "scripts": {

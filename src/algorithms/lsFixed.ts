@@ -6,7 +6,7 @@ import { Run, guarded } from "./run";
 import type { RunResult, TraceEntry } from "./types";
 
 export interface LsFixedParams extends LocalSearchOptions {
-  /** Radius; null means the book's ⌊n/2⌋, for which the two balls cover {0,1}ⁿ. */
+  /** radius; null means the book's ⌊n/2⌋, for which the two balls cover {0,1}ⁿ. */
   p: number | null;
 }
 
@@ -18,7 +18,7 @@ export interface AlgoOutput {
   trace: TraceEntry[] | null;
 }
 
-/** Section 5.1: localsearch from 0ⁿ and from 1ⁿ. */
+/** section 5.1: localsearch from 0ⁿ and from 1ⁿ. */
 export function lsFixed(
   f: Formula,
   params: LsFixedParams,

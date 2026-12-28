@@ -38,7 +38,7 @@ export interface InstanceSettings {
   k: number;
   m: number;
   seed: number;
-  /** Planted solution as a bit string, or "random". */
+  /** planted solution as a bit string, or "random". */
   alpha0: string;
   manual: string;
 }

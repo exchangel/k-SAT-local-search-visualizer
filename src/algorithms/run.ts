@@ -7,17 +7,17 @@ import { BudgetExceeded } from "./types";
 
 export interface RunOptions {
   rng: Rng;
-  /** Maximum number of evaluations before the run is aborted. */
+  /** maximum number of evaluations before the run is aborted. */
   budget?: number;
-  /** Record an event trace (learning mode). */
+  /** record an event trace (learning mode). */
   trace?: boolean;
-  /** Maximum number of trace events; the run stops early when it is reached. */
+  /** maximum number of trace events; the run stops early when it is reached. */
   traceLimit?: number;
-  /** Target solution α₀, used for the Markov chain state j in Schöning's walk. */
+  /** target solution α₀, used for the markov chain state j in schöning's walk. */
   alpha0?: Uint8Array | null;
 }
 
-/** Shared bookkeeping for one algorithm run: counters, budget and (optionally) the trace. */
+/** shared bookkeeping for one algorithm run: counters, budget and (optionally) the trace. */
 export class Run {
   readonly ev: Evaluator;
   readonly rng: Rng;
@@ -76,7 +76,7 @@ export class Run {
     });
   }
 
-  /** One evaluation = one test "does α satisfy F?". */
+  /** one evaluation = one test "does α satisfy F?". */
   evaluate(): boolean {
     if (this.evals >= this.budget) throw new BudgetExceeded();
     this.evals++;
@@ -88,7 +88,7 @@ export class Run {
     this.ev.flip(v);
   }
 
-  /** Flip used only to restore α while backtracking; the book copies α instead, so it is not counted. */
+  /** flip used only to restore α while backtracking; the book copies α instead, so it is not counted. */
   restore(v: number): void {
     this.ev.flip(v);
   }
@@ -104,7 +104,7 @@ export class Run {
   }
 }
 
-/** Runs `body`; a BudgetExceeded becomes an aborted result instead of an exception. */
+/** runs `body`; a BudgetExceeded becomes an aborted result instead of an exception. */
 export function guarded(run: Run, body: () => boolean): RunResult {
   try {
     const found = body();

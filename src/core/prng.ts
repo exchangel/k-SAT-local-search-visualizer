@@ -1,8 +1,8 @@
-/** Seeded PRNG. Every random choice in the app goes through this module so runs are reproducible. */
+/** seeded PRNG. every random choice in the app goes through this module so runs are reproducible. */
 export interface Rng {
-  /** Uniform float in [0, 1). */
+  /** uniform float in [0, 1). */
   next(): number;
-  /** Uniform integer in [0, n). */
+  /** uniform integer in [0, n). */
   int(n: number): number;
 }
 
@@ -18,7 +18,7 @@ export function mulberry32(seed: number): Rng {
   return { next, int: (n) => Math.floor(next() * n) };
 }
 
-/** Derives an independent seed from a base seed and some integers (e.g. n, repetition). */
+/** derives an independent seed from a base seed and some integers (e.g. n, repetition). */
 export function mixSeed(...parts: number[]): number {
   let h = 0x811c9dc5;
   for (const p of parts) {

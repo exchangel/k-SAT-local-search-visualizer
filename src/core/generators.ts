@@ -18,7 +18,7 @@ export function randomKSat(n: number, k: number, m: number, rng: Rng): Formula {
 }
 
 /**
- * Planted instance: clauses that α₀ falsifies are redrawn. This biases the formula toward α₀,
+ * planted instance: clauses that α₀ falsifies are redrawn. this biases the formula toward α₀,
  * so planted instances are easier than uniformly random ones at the same m/n.
  */
 export function plantedKSat(
@@ -37,7 +37,7 @@ export function plantedKSat(
 }
 
 /**
- * All 2^k sign patterns on x1…xk make the formula unsatisfiable for every n ≥ k;
+ * all 2^k sign patterns on x1…xk make the formula unsatisfiable for every n ≥ k;
  * the random clauses on top keep it from looking trivial.
  */
 export function unsatKSat(n: number, k: number, m: number, rng: Rng): Formula {
@@ -52,7 +52,7 @@ export function unsatKSat(n: number, k: number, m: number, rng: Rng): Formula {
   return { n, clauses };
 }
 
-/** The book's running example (n = 4, solution α₀ = 0000). */
+/** the book's running example (n = 4, solution α₀ = 0000). */
 export function exampleFormula(): Formula {
   return {
     n: 4,
@@ -76,7 +76,7 @@ export const randomBits = (n: number, rng: Rng): Uint8Array => {
   return a;
 };
 
-/** A uniformly random assignment at exactly distance d from `center` (event E₁ in the book). */
+/** a uniformly random assignment at exactly distance d from `center` (event E₁ in the book). */
 export function bitsAtDistance(
   center: ArrayLike<number>,
   d: number,

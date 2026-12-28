@@ -1,13 +1,10 @@
 import type { de } from "./de";
 
-/** English strings. Must have exactly the keys of the German dictionary. */
+/** english strings. must have exactly the keys of the german dictionary. */
 export const en: Record<keyof typeof de, string> = {
   "app.title": "k-SAT Local Search",
-  "app.subtitle": "Schöning & Torán, Chapter 5",
   "app.skip": "Skip to content",
-  "app.modes": "Mode",
   "app.language": "Language",
-  "mode.learn": "Learn",
   "mode.compare": "Compare",
 
   "tabs.aria": "Algorithms",
@@ -16,13 +13,20 @@ export const en: Record<keyof typeof de, string> = {
   "tab.sec.ls-random": "5.2",
   "tab.sec.ls-code": "5.3",
   "tab.sec.schoening": "5.4",
-  "tab.sec.theory": "5.1–5.4",
   "tab.naive": "Naive",
   "tab.ls-fixed": "Fixed starts",
   "tab.ls-random": "Random starts",
   "tab.ls-code": "Covering code",
   "tab.schoening": "Schöning",
-  "tab.theory": "Theory",
+  "menu.naive": "naive",
+  "menu.ls-fixed": "fixed",
+  "menu.ls-random": "random",
+  "menu.ls-code": "code",
+  "menu.schoening": "walk",
+  "menu.more": "more",
+  "more.book": "The book",
+  "more.book.text":
+    "Uwe Schöning, Jacobo Torán: Das Erfüllbarkeitsproblem SAT. Algorithmen und Analysen. Chapter 5, Lokale Suche.",
   "algo.naive": "Naive search",
   "algo.ls-fixed": "5.1 localsearch from 0ⁿ and 1ⁿ",
   "algo.ls-random": "5.2 localsearch from random starts",
@@ -67,7 +71,7 @@ export const en: Record<keyof typeof de, string> = {
   "inst.manual.note":
     "DIMACS (p cnf n m, clauses ending in 0) or the short form -2 3 4; 2 -3 -4. At most 8 variables.",
   "inst.n.tip":
-    "Number of variables. At most 8 in learning mode; the real hypercube is drawn up to n = 5.",
+    "Number of variables. At most 8 here; the real hypercube is drawn up to n = 5.",
   "inst.k.tip": "Clause width: every clause has exactly k literals (k-CNF).",
   "inst.m": "Clauses m",
   "inst.m.tip":
@@ -88,7 +92,7 @@ export const en: Record<keyof typeof de, string> = {
   "parse.emptyClause":
     "Empty clause found. Every clause needs at least one literal.",
   "parse.header": 'Invalid header "{detail}". Expected: p cnf n m',
-  "parse.tooManyVars": "{detail} variables: learning mode allows at most 8.",
+  "parse.tooManyVars": "{detail} variables: at most 8 are allowed here.",
 
   "sol.none": "No solution: the formula is unsatisfiable.",
   "sol.count":
@@ -308,8 +312,8 @@ export const en: Record<keyof typeof de, string> = {
   "tr.pause": "Pause",
   "tr.scrub": "Choose event",
   "tr.speed": "Speed",
-  "tr.perSec": "{n} per s",
-  "tr.counter": "Event {i} of {total}",
+  "tr.perSec": "{n}/s",
+  "tr.counter": "{i} / {total}",
   "tr.keys": "← → step, Space play",
 
   "nar.empty": "No events yet. Change the parameters or the instance.",
@@ -383,7 +387,7 @@ export const en: Record<keyof typeof de, string> = {
   "nar.fail.radius":
     "But the formula is satisfiable: no solution lies within the searched radius. With p = ⌊n/2⌋ or a covering code this cannot happen.",
   "nar.fail.cut":
-    "Stopped: the event limit of learning mode is reached. Reduce c, t or n.",
+    "Stopped: there are too many events to show. Reduce c, t or n.",
 
   "log.start": "Start {i}: α = {alpha}, p = {p}",
   "log.restart": "Run {i}: α = {alpha}",
@@ -482,7 +486,7 @@ export const en: Record<keyof typeof de, string> = {
   "cmp.plot.legendAborted": "stopped (drawn at the budget)",
   "cmp.plot.legendBand": "middle 50 % of repetitions",
   "cmp.empty":
-    "No measurements yet. Start the comparison on the left; the theory curves are already shown.",
+    "No measurements yet. Press start; the theory curves are already shown.",
   "cmp.aborted": "stopped",
   "cmp.theoryShort": "theory",
   "cmp.deterministic": "0 (deterministic)",
@@ -528,29 +532,29 @@ export const en: Record<keyof typeof de, string> = {
 
   "help.start.idea": `This app makes the local search algorithms from Chapter 5 of Schöning & Torán, _Das Erfüllbarkeitsproblem SAT_, visible.
 
-In **learning mode** the real algorithms run on small formulas (n ≤ 8). You can step through every event forward and backward, and the right-hand column explains what happens at each step and why it is correct.
+The pages **2ⁿ to 5.4** run one algorithm each on a small formula (n ≤ 8). You can step forward and backward through every event and read what happens and why it is correct.
 
-In **comparison mode** all algorithms run on larger formulas. Their measured step counts appear next to the theoretical bounds.`,
-  "help.start.layout": `- **Left:** the instance (which formula F) and its clauses. Green edge = satisfied under α, red = false, yellow = the clause selected right now. True literals are bold and green.
-- **Center:** the algorithm's parameters, then the current assignment α as bit tiles with α₀, the target solution, below it. Next to them: d(α, α₀), d*(α) and how many clauses are false. The algorithm's views follow below.
-- **Right:** "What is happening?" explains the current step in words. Below it: the pseudocode with the current line marked, all variables, and the event log. Click an event to jump to it.
-- **Bottom:** to the start, back, play, forward, to the end, a slider and the speed.`,
+**Compare** runs all algorithms on larger formulas and puts the measured counts next to the theoretical bounds.`,
+  "help.start.layout": `- **Instance and formula:** the instance (which formula F) and its clauses. Green edge = satisfied under α, red = false, yellow = the clause selected right now. True literals are bold and green.
+- **Algorithm:** the algorithm's parameters, then the current assignment α as bit tiles with α₀, the target solution, below it. Next to them: d(α, α₀), d*(α) and how many clauses are false. The algorithm's views follow below.
+- **What is happening?** explains the current step in words. Next to it are the pseudocode with the current line marked, all variables, and the event log. Click an event to jump to it.
+- **Player at the bottom:** back, play, forward, a slider and the speed.`,
   "help.start.keys": `- \`→\` and \`←\`: one event forward or back
 - \`Space\`: play or pause
 - \`Home\` and \`End\`: to the start or the end
 - Hover over a control or a number: a short tooltip says what it is.
-- **How to use** at the top right of every view opens the full help for that algorithm, with a button that loads a matching experiment.`,
-  "help.start.path": `- **5.1 Fixed starts:** step through the recursion tree with \`→\` and read along on the right. This is the core idea: a falsified clause leaves only k possibilities.
-- **Theory:** the δ curves show why small balls with many starts win.
+- **How to use** (the question mark on a phone) opens the full help for that algorithm, with a button that loads a matching experiment.`,
+  "help.start.path": `- **5.1 Fixed starts:** step through the recursion tree with \`→\` and read along. This is the core idea: a falsified clause leaves only k possibilities.
+- **Theory** (under more): the δ curves show why small balls with many starts win.
 - **5.2 and 5.3:** the same search, but from many small balls, once at random and once from a code.
 - **5.4 Schöning:** the random walk and its Markov chain.
-- **Compare:** all algorithms on large formulas, measured against the theory.`,
+- **Compare** (under more): all algorithms on large formulas, measured against the theory.`,
 
   "help.naive.what":
     "Naive search tries all 2ⁿ assignments until one satisfies F. Every tested assignment costs one **evaluation**. It is the yardstick for all algorithms of Chapter 5: running time O*(2ⁿ).",
-  "help.naive.controls": `- **Order:** _lexicographic_ (0000, 0001, 0010, …), _Gray code_ (consecutive assignments differ in exactly one bit, so exactly one flip per step; comparison mode uses this) or _random_ (a random order).
+  "help.naive.controls": `- **Order:** _lexicographic_ (0000, 0001, 0010, …), _Gray code_ (consecutive assignments differ in exactly one bit, so exactly one flip per step; the comparison uses this) or _random_ (a random order).
 - **Seed:** only for the random order. Same seed = same order.`,
-  "help.naive.visuals": `- **Grid:** all 2ⁿ assignments, row by row in lexicographic order. Blue = being tested, grey = already tested, white = not yet tested. The small number is the test order.
+  "help.naive.visuals": `- **Grid:** all 2ⁿ assignments, row by row in lexicographic order. Purple = being tested, grey = already tested, white = not yet tested. The small number is the test order.
 - **Green border:** a solution. Solutions are known in advance because the app enumerates all assignments for small n.
 - **Bit tiles:** α. With Gray code exactly one tile flips per step.`,
   "help.naive.experiment":
@@ -567,9 +571,9 @@ Algorithm 5.1 calls localsearch from 0ⁿ and from 1ⁿ, each with radius n/2 (b
 - **Clause choice:** which falsified clause to branch on. _First_ (smallest index, as in the book example), _shortest_ (fewest variables that may still be flipped, useful with Freeze) or _random_. All three are correct.
 - **Freeze** (p. 97): a variable already flipped on the current path is not flipped again below it. This saves the back-flips without losing solutions.
 - **Show balls:** shows or hides the Hamming ball view.`,
-  "help.fixed.visuals": `- **Recursion tree:** every node is a call \`localsearch(α, p)\`, every edge a flip (x₂ means "flip x₂"). Solid blue = current call, light blue = calls on the path to it (the call stack), faded with ✗ = failed, green with ✓ = solution found. Dashed yellow edges with ↩ are **back-flips**: the variable was already flipped on this path. The remaining radius of each level is on the left. With more than 243 leaves, finished subtrees collapse into triangles marked "+count".
+  "help.fixed.visuals": `- **Recursion tree:** every node is a call \`localsearch(α, p)\`, every edge a flip (x₂ means "flip x₂"). Solid purple = current call, light purple = calls on the path to it (the call stack), faded with ✗ = failed, green with ✓ = solution found. Dashed yellow edges with ↩ are **back-flips**: the variable was already flipped on this path. The remaining radius of each level is on the left. With more than 243 leaves, finished subtrees collapse into triangles marked "+count".
 - **Hamming balls:** for n ≤ 5 the real hypercube, ordered by the number of ones (0ⁿ at the bottom, 1ⁿ at the top); edges join assignments at distance 1. Blue = ball around 0ⁿ, orange = ball around 1ⁿ, half and half = in both. The black ring is α, the green diamond a solution. For larger n the symbolic view shows the book's picture. Circle areas are proportional to ball size, and the numbers next to it are exact.
-- **Bit tiles:** variables underlined in yellow belong to the selected clause; the blue outline marks the bit flipped last.`,
+- **Bit tiles:** variables underlined in yellow belong to the selected clause; the purple outline marks the bit flipped last.`,
   "help.fixed.experiment":
     "Load the experiment: n = 6 with the planted solution α₀ = 011010, at distance 3 from both 0ⁿ and 1ⁿ. With **p = 1**, press `→` until the first return false at p = 0 (backtracking) and watch the tree fade the failed branches. Then set **p = 3**: now α₀ lies in the ball around 0ⁿ. Finally turn on **Freeze** and compare the number of calls.",
   "help.fixed.result":
@@ -598,7 +602,7 @@ Good codes for large n are built by concatenating a small code of length n₀ bl
 - If n is not a multiple of n₀, the last block of length n mod n₀ gets its own code with radius ⌊R · (n mod n₀)/n₀⌋.
 - **Clause choice** and **Freeze** as in 5.1.`,
   "help.code.visuals": `- **Code table:** every block with its length, radius, code size |C₀| and Hamming bound, the minimum size of any such code. Next to it: |C| as the product of the block sizes, the total radius p, the worst-case cost, and the check that every assignment really is covered.
-- **Code words:** blue = current start, grey = already searched.
+- **Code words:** purple = current start, grey = already searched.
 - **Balls** and **tree** as in 5.2, but the centers are now fixed. Code words not used yet appear as grey squares or dashed circles.`,
   "help.code.experiment":
     "Load the experiment: an unsatisfiable formula with n = 8 and the code (4, 1). It has 4 · 4 = 16 words and radius p = 1 + 1 = 2. Play to the end: the evaluation count is exactly 16 · (1 + 3 + 9) = 208. Then switch to (8, 2) and compare code size and cost.",
@@ -614,11 +618,11 @@ Because every solution α₀ satisfies K, the flip hits a variable in which α i
 - **Clause choice:** _first_ or _random_ falsified clause. The analysis holds for any choice, since only the random literal matters.
 - **Start at distance d:** every run starts at exactly distance d from α₀ (event E₁ in the book). This lets you watch the Markov chain directly.
 - **Seed:** determines start assignments and flips.`,
-  "help.walk.visuals": `- **Random walk:** at the top, α after every step as a bit raster (columns = steps, rows = variables, dark = 1). Cells with a red outline differ from α₀; the cell outlined in blue is flipped next. Dotted lines mark restarts. Below: the real distance d(α, α₀) (solid) and the Markov chain state j (dashed).
-- **Markov chain:** states 0 … n + L. From j the chain goes to j − 1 with probability 1/k and to j + 1 with (k − 1)/k. The blue circle is j, the green triangle the real distance d. d ≤ j always holds: the chain is a pessimistic copy of the walk.
-- **Restart curve:** for the current run, the exact probability of reaching state 0 for the first time after exactly s flips; the current step is blue. Its sum q is the success probability of the run in this model.`,
+  "help.walk.visuals": `- **Random walk:** at the top, α after every step as a bit raster (columns = steps, rows = variables, dark = 1). Cells with a red outline differ from α₀; the cell outlined in purple is flipped next. Dotted lines mark restarts. Below: the real distance d(α, α₀) (solid) and the Markov chain state j (dashed).
+- **Markov chain:** states 0 … n + L. From j the chain goes to j − 1 with probability 1/k and to j + 1 with (k − 1)/k. The purple circle is j, the green triangle the real distance d. d ≤ j always holds: the chain is a pessimistic copy of the walk.
+- **Restart curve:** for the current run, the exact probability of reaching state 0 for the first time after exactly s flips; the current step is purple. Its sum q is the success probability of the run in this model.`,
   "help.walk.experiment":
-    'Load the experiment: n = 8, and every run starts at distance d = 2 from α₀. Step through the flips with `→` and read on the right whether a flip was a **hit** (j drops) or not. Notice that d often drops faster than j. Then turn off "Start at distance d" to see random starts.',
+    'Load the experiment: n = 8, and every run starts at distance d = 2 from α₀. Step through the flips with `→` and read whether a flip was a **hit** (j drops) or not. Notice that d often drops faster than j. Then turn off "Start at distance d" to see random starts.',
   "help.walk.result":
     "The chain reaches 0 from state j with probability about (1/(k − 1))ʲ. Averaged over the random start this gives q ≈ (k/(2(k − 1)))ⁿ per run, (3/4)ⁿ for 3-SAT. With t = c · (2(1 − 1/k))ⁿ runs the running time is O*((4/3)ⁿ) for 3-SAT, the best in this chapter.",
 
@@ -626,13 +630,13 @@ Because every solution α₀ satisfies K, the flip hits a variable in which α i
     "Four tools for the chapter's calculations. Every curve is computed exactly, and the flip simulation is real.",
   "help.theory.visuals": `- **Blind flip and clause flip:** why local search uses falsified clauses. A blind flip reduces the distance d only with probability d/n, a flip from a falsified clause with at least 1/k. The bars are simulated frequencies, the black marks the exact values.
 - **δ curves:** 2^h(δ) is the base of the ball size, k^δ that of the cost of localsearch. 2^(1 − h(δ)) · k^δ is the base of 5.2; its minimum lies at δ = 1/(k + 1).
-- **Restart curve** (p. 106): the exact probability that the Markov chain first reaches 0 after exactly s steps. Steps within one run of length L are blue.
+- **Restart curve** (p. 106): the exact probability that the Markov chain first reaches 0 after exactly s steps. Steps within one run of length L are purple.
 - **k table:** base a (running time aⁿ) and exponent b = log₂ a (running time 2^(bn)) for 5.2 and 5.4.`,
   "help.theory.experiment":
     'In the restart curve choose "random", n = 20 and L = n, and read off q. Switch to L = 3n: q grows only by a factor of about 1.6. Walking longer hardly pays; restarting does.',
 
   "help.compare.what":
-    "Comparison mode gives every algorithm **the same formula** and counts real evaluations: for naive search one tested assignment, for localsearch one call, for Schöning one step of the walk. The dashed lines are the exact worst-case numbers from theory. The work runs in a Web Worker, so the page stays responsive.",
+    "The comparison gives every algorithm **the same formula** and counts real evaluations: for naive search one tested assignment, for localsearch one call, for Schöning one step of the walk. The dashed lines are the exact worst-case numbers from theory. The work runs in a Web Worker, so the page stays responsive.",
   "help.compare.controls": `- **Type:** _unsatisfiable_ shows the worst case. Every algorithm runs through its whole search, and the measured counts must match the formulas exactly (✓ in the table). _Satisfiable_ shows typical runs with a planted solution, which usually finish much earlier.
 - **k, n from/to/step, m/n:** the formula size. m/n is the clause density; the default is the satisfiability threshold (4.26 for k = 3).
 - **Repetitions:** satisfiable formulas only. This many different formulas are generated per n; the median and the middle 50 % are shown.

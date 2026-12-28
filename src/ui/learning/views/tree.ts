@@ -13,7 +13,7 @@ interface Placed {
   collapsed: number;
 }
 
-/** Recursion tree of the localsearch call that belongs to the current start. */
+/** recursion tree of the localsearch call that belongs to the current start. */
 export function renderTree(el: HTMLElement, ctx: ViewCtx): void {
   const { session, index, entry } = ctx;
   const startIdx = entry?.s.start ?? 0;
@@ -233,7 +233,7 @@ export function renderTree(el: HTMLElement, ctx: ViewCtx): void {
   );
   el.replaceChildren(header, meta, scroller, legend);
 
-  // Keep the current node in view while stepping through a wide tree.
+  // keep the current node in view while stepping through a wide tree.
   const cur = byId.get(current);
   if (cur) {
     const cx = offset + cur.x;

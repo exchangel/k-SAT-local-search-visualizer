@@ -35,7 +35,7 @@ function append(el: Element, children: Child[]): void {
   }
 }
 
-/** Creates an HTML element. */
+/** creates an HTML element. */
 export function h<K extends keyof HTMLElementTagNameMap>(
   tag: K,
   attrs?: Attrs,
@@ -49,7 +49,7 @@ export function h<K extends keyof HTMLElementTagNameMap>(
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
-/** Creates an SVG element. */
+/** creates an SVG element. */
 export function s<K extends keyof SVGElementTagNameMap>(
   tag: K,
   attrs?: Attrs,
@@ -66,7 +66,7 @@ export function mount(parent: Element, ...children: Child[]): void {
   append(parent, children);
 }
 
-/** Minimal markup for help texts: paragraphs, "- " lists, **bold**, `code` and _italic_. */
+/** minimal markup for help texts: paragraphs, "- " lists, **bold**, `code` and _italic_. */
 export function richText(text: string): HTMLElement {
   const root = h("div", { class: "rich" });
   for (const block of text.split(/\n\s*\n/)) {
@@ -92,7 +92,7 @@ export function richText(text: string): HTMLElement {
 
 export function inline(text: string): Child[] {
   const out: Child[] = [];
-  // Bold may contain a single "*" (as in O*); italics need a non-space after the opening "_".
+  // bold may contain a single "*" (as in O*); italics need a non-space after the opening "_".
   const re = /(\*\*(?:[^*]|\*(?!\*))+\*\*|`[^`]+`|_[^_\s][^_]*_)/g;
   let last = 0;
   for (const m of text.matchAll(re)) {

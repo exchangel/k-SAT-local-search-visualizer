@@ -6,14 +6,14 @@ import type { RunOptions } from "./run";
 import { Run, guarded } from "./run";
 
 export interface SchoeningParams {
-  /** Steps per run L = factor · n: 1 (book) or 3 (Schöning's paper). */
+  /** steps per run L = factor · n: 1 (book) or 3 (schöning's paper). */
   lengthFactor: 1 | 3;
-  /** Safety constant: t = ⌈c · (2(1 − 1/k))ⁿ⌉. */
+  /** safety constant: t = ⌈c · (2(1 − 1/k))ⁿ⌉. */
   c: number;
-  /** Overrides the derived t when set. */
+  /** overrides the derived t when set. */
   t: number | null;
   choice: "first" | "random";
-  /** Start every run at exactly this distance from α₀ (event E₁); null = uniform start. */
+  /** start every run at exactly this distance from α₀ (event E₁); null = uniform start. */
   startDistance: number | null;
 }
 
@@ -27,7 +27,7 @@ export function schoeningRuns(
 }
 
 /**
- * Section 5.4: t runs of a random walk of L steps. One step = one evaluation; if α is not a
+ * section 5.4: t runs of a random walk of L steps. one step = one evaluation; if α is not a
  * solution, a random literal of a falsified clause is flipped.
  */
 export function schoening(
@@ -50,7 +50,7 @@ export function schoening(
       run.ev.setAlpha(start);
       run.start = i;
       run.clause = -1;
-      // The Markov chain starts in state j = d(α, α₀) and stays an upper bound for d.
+      // the markov chain starts in state j = d(α, α₀) and stays an upper bound for d.
       run.j = alpha0 ? hamming(start, alpha0) : null;
       if (run.tracing)
         run.emit(
@@ -87,8 +87,8 @@ export function schoening(
         const v = Math.abs(clause[r]) - 1;
         let good: boolean | null = null;
         if (alpha0 && run.j !== null) {
-          // Coupling from the book: one literal of K (the first one where α and α₀ differ) is "good".
-          // Picking it (probability 1/k) moves the chain down, anything else moves it up.
+          // coupling from the book: one literal of K (the first one where α and α₀ differ) is "good".
+          // picking it (probability 1/k) moves the chain down, anything else moves it up.
           const goodIdx = Array.from(clause).findIndex(
             (l) => run.ev.alpha[Math.abs(l) - 1] !== alpha0[Math.abs(l) - 1],
           );

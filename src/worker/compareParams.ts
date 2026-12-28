@@ -2,7 +2,7 @@ import { defaultParams, type AllParams } from "../algorithms";
 import { bestDelta } from "../analysis/entropy";
 import type { CompareConfig } from "./protocol";
 
-/** Algorithm parameters used by the comparison: book defaults, δ = 1/(k+1) for 5.2. */
+/** algorithm parameters used by the comparison: book defaults, δ = 1/(k+1) for 5.2. */
 export function compareParams(
   cfg: Pick<CompareConfig, "k" | "c" | "lengthFactor" | "n0" | "R">,
 ): AllParams {

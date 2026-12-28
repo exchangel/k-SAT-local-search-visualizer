@@ -13,7 +13,7 @@ import type { LearnSettings, Session } from "./session";
 export interface ParamsApi {
   settings: LearnSettings;
   session: Session;
-  /** Applies a mutation to the settings and recomputes the run. */
+  /** applies a mutation to the settings and recomputes the run. */
   update: (mutate: (s: LearnSettings) => void, rebuildParams?: boolean) => void;
 }
 
@@ -56,7 +56,7 @@ function seedControl(api: ParamsApi): HTMLElement {
       "button",
       {
         type: "button",
-        class: "btn btn-icon",
+        class: "btn ghost small btn-icon",
         "aria-label": t("param.reroll"),
         "data-tip": t("param.reroll"),
         onclick: () =>
@@ -70,7 +70,7 @@ function seedControl(api: ParamsApi): HTMLElement {
   );
 }
 
-/** Algorithm-specific controls shown above the views. */
+/** algorithm-specific controls shown above the views. */
 export function buildParams(algo: AlgoId, api: ParamsApi): HTMLElement[] {
   const { settings, session } = api;
   const n = session.formula.n;
@@ -321,7 +321,7 @@ export function buildParams(algo: AlgoId, api: ParamsApi): HTMLElement[] {
   return out;
 }
 
-/** One line of derived quantities (p, t, error bound) under the controls; refreshed after every change. */
+/** one line of derived quantities (p, t, error bound) under the controls; refreshed after every change. */
 export function derivedText(
   algo: AlgoId,
   settings: LearnSettings,

@@ -5,7 +5,7 @@ export interface ViewCtx {
   session: Session;
   settings: LearnSettings;
   index: number;
-  /** Index shown before this render; used to animate single forward steps only. */
+  /** index shown before this render; used to animate single forward steps only. */
   prevIndex: number;
   entry: TraceEntry | undefined;
 }

@@ -10,7 +10,7 @@ export interface NaiveParams {
   order: NaiveOrder;
 }
 
-/** Order in which the 2ⁿ assignments are tried, as indices (x1 = most significant bit). */
+/** order in which the 2ⁿ assignments are tried, as indices (x1 = most significant bit). */
 export function naiveOrder(
   n: number,
   order: NaiveOrder,
@@ -29,7 +29,7 @@ export function naiveOrder(
   return seq;
 }
 
-/** Tries all 2ⁿ assignments. Gray code order needs only one flip per step. */
+/** tries all 2ⁿ assignments. gray code order needs only one flip per step. */
 export function naive(
   f: Formula,
   params: NaiveParams,
@@ -39,7 +39,7 @@ export function naive(
   const n = f.n;
   const result = guarded(run, () => {
     if (params.order === "gray") {
-      // Streamed so that large n needs no 2ⁿ-sized array.
+      // streamed so that large n needs no 2ⁿ-sized array.
       const total = 2 ** n;
       for (let i = 0; i < total; i++) {
         if (i > 0) run.flip(n - 1 - Math.log2(i & -i));

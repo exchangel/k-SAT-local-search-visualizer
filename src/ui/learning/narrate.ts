@@ -10,7 +10,7 @@ export interface Narration {
   tone: "neutral" | "good" | "bad";
 }
 
-/** Plain-language explanation of one trace event: what happened and why it is allowed. */
+/** plain-language explanation of one trace event: what happened and why it is allowed. */
 export function narrate(session: Session, index: number): Narration {
   const e: TraceEntry | undefined = session.trace[index];
   if (!e) return { text: t("nar.empty"), why: null, tone: "neutral" };
@@ -179,7 +179,7 @@ export function narrate(session: Session, index: number): Narration {
   }
 }
 
-/** One-line log entry. */
+/** one-line log entry. */
 export function logLine(session: Session, index: number): string {
   const { ev, s } = session.trace[index];
   const f = session.formula;

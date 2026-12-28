@@ -5,7 +5,7 @@ import { fmtNum, h, s } from "../../components/dom";
 import { hammingStr } from "../../format";
 import type { ViewCtx } from "./types";
 
-/** The book's Markov chain: states 0 … n + L, walker at j, real distance d marked below. */
+/** the book's markov chain: states 0 … n + L, walker at j, real distance d marked below. */
 export function renderMarkov(el: HTMLElement, ctx: ViewCtx): void {
   const { session, entry, settings } = ctx;
   const n = session.formula.n;
@@ -101,7 +101,7 @@ export function renderMarkov(el: HTMLElement, ctx: ViewCtx): void {
       ),
     );
 
-  // Exact curve for the current run: P(chain first reaches 0 after s flips), s = 0 … L − 1.
+  // exact curve for the current run: P(chain first reaches 0 after s flips), s = 0 … L − 1.
   const runStart = [...session.trace.slice(0, ctx.index + 1)]
     .reverse()
     .find((e) => e.ev.type === "restart");

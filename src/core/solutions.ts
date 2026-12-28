@@ -2,7 +2,7 @@ import { bitsToIndex, indexToBits } from "./assignment";
 import { Evaluator } from "./evaluator";
 import type { Formula } from "./formula";
 
-/** All satisfying assignments as indices, enumerated in Gray-code order (one flip per step). */
+/** all satisfying assignments as indices, enumerated in gray-code order (one flip per step). */
 export function allSolutions(f: Formula): number[] {
   const ev = new Evaluator(f);
   const out: number[] = [];

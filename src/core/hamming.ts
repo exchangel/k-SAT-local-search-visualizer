@@ -15,7 +15,7 @@ export function ballSize(n: number, p: number): number {
   return s;
 }
 
-/** Indices of all assignments within distance p of `center` (n ≤ ~16, uses 32-bit ints). */
+/** indices of all assignments within distance p of `center` (n ≤ ~16, uses 32-bit ints). */
 export function ballMembers(center: number, n: number, p: number): number[] {
   const out: number[] = [];
   const size = 1 << n;

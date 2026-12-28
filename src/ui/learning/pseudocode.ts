@@ -6,7 +6,7 @@ export interface CodeLine {
   indent: number;
 }
 
-/** Pseudocode in the book's notation; identical in both languages. Line ids match the trace. */
+/** pseudocode in the book's notation; identical in both languages. line ids match the trace. */
 const LOCALSEARCH: CodeLine[] = [
   { id: "L0", text: "localsearch(F, α, p):", indent: 0 },
   { id: "L1", text: "if F(α) = 1 then return true", indent: 1 },

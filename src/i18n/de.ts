@@ -1,11 +1,8 @@
-/** German strings (default). Terms follow Schöning & Torán. */
+/** german strings (default). terms follow schöning & Torán. */
 export const de = {
   "app.title": "k-SAT Lokale Suche",
-  "app.subtitle": "Schöning & Torán, Kapitel 5",
   "app.skip": "Zum Inhalt springen",
-  "app.modes": "Modus",
   "app.language": "Sprache",
-  "mode.learn": "Lernen",
   "mode.compare": "Vergleich",
 
   "tabs.aria": "Algorithmen",
@@ -14,13 +11,20 @@ export const de = {
   "tab.sec.ls-random": "5.2",
   "tab.sec.ls-code": "5.3",
   "tab.sec.schoening": "5.4",
-  "tab.sec.theory": "5.1–5.4",
   "tab.naive": "Naiv",
   "tab.ls-fixed": "Feste Starts",
   "tab.ls-random": "Zufällige Starts",
   "tab.ls-code": "Überdeckungscode",
   "tab.schoening": "Schöning",
-  "tab.theory": "Theorie",
+  "menu.naive": "naiv",
+  "menu.ls-fixed": "fest",
+  "menu.ls-random": "zufall",
+  "menu.ls-code": "code",
+  "menu.schoening": "walk",
+  "menu.more": "mehr",
+  "more.book": "Das Buch",
+  "more.book.text":
+    "Uwe Schöning, Jacobo Torán: Das Erfüllbarkeitsproblem SAT. Algorithmen und Analysen. Kapitel 5, Lokale Suche.",
   "algo.naive": "Naive Suche",
   "algo.ls-fixed": "5.1 localsearch von 0ⁿ und 1ⁿ",
   "algo.ls-random": "5.2 localsearch von zufälligen Starts",
@@ -66,7 +70,7 @@ export const de = {
   "inst.manual.note":
     "DIMACS (p cnf n m, Klauseln mit 0 beendet) oder Kurzform wie -2 3 4; 2 -3 -4. Höchstens 8 Variablen.",
   "inst.n.tip":
-    "Anzahl der Variablen. Im Lernmodus höchstens 8; den echten Hyperwürfel gibt es bis n = 5.",
+    "Anzahl der Variablen. Hier höchstens 8; den echten Hyperwürfel gibt es bis n = 5.",
   "inst.k.tip": "Klauselbreite: jede Klausel hat genau k Literale (k-KNF).",
   "inst.m": "Klauseln m",
   "inst.m.tip":
@@ -87,8 +91,7 @@ export const de = {
   "parse.emptyClause":
     "Leere Klausel gefunden. Jede Klausel braucht mindestens ein Literal.",
   "parse.header": "Ungültige Kopfzeile „{detail}“. Erwartet wird: p cnf n m",
-  "parse.tooManyVars":
-    "{detail} Variablen: Im Lernmodus sind höchstens 8 erlaubt.",
+  "parse.tooManyVars": "{detail} Variablen: Hier sind höchstens 8 erlaubt.",
 
   "sol.none": "Keine Lösung: Die Formel ist unerfüllbar.",
   "sol.count":
@@ -311,8 +314,8 @@ export const de = {
   "tr.pause": "Pause",
   "tr.scrub": "Ereignis wählen",
   "tr.speed": "Geschwindigkeit",
-  "tr.perSec": "{n} pro s",
-  "tr.counter": "Ereignis {i} von {total}",
+  "tr.perSec": "{n}/s",
+  "tr.counter": "{i} / {total}",
   "tr.keys": "← → Schritt, Leertaste Abspielen",
 
   "nar.empty": "Noch keine Ereignisse. Ändere Parameter oder Instanz.",
@@ -386,7 +389,7 @@ export const de = {
   "nar.fail.radius":
     "Die Formel ist aber erfüllbar: Keine Lösung liegt im durchsuchten Radius. Mit p = ⌊n/2⌋ bzw. einem überdeckenden Code kann das nicht passieren.",
   "nar.fail.cut":
-    "Abgebrochen: Das Ereignislimit des Lernmodus ist erreicht. Verkleinere c, t oder n.",
+    "Abgebrochen: Es sind zu viele Ereignisse. Verkleinere c, t oder n.",
 
   "log.start": "Start {i}: α = {alpha}, p = {p}",
   "log.restart": "Lauf {i}: α = {alpha}",
@@ -486,7 +489,7 @@ export const de = {
   "cmp.plot.legendAborted": "abgebrochen (am Budget gezeichnet)",
   "cmp.plot.legendBand": "mittlere 50 % der Wiederholungen",
   "cmp.empty":
-    "Noch keine Messungen. Starte den Vergleich links; die Theoriekurven sind schon zu sehen.",
+    "Noch keine Messungen. Starte den Vergleich; die Theoriekurven sind schon zu sehen.",
   "cmp.aborted": "abgebrochen",
   "cmp.theoryShort": "Theorie",
   "cmp.deterministic": "0 (deterministisch)",
@@ -533,29 +536,29 @@ export const de = {
 
   "help.start.idea": `Diese App macht die lokalen Suchalgorithmen aus Kapitel 5 von Schöning & Torán, _Das Erfüllbarkeitsproblem SAT_, sichtbar.
 
-Im **Lernmodus** laufen die echten Algorithmen auf kleinen Formeln (n ≤ 8). Du kannst jeden Schritt vorwärts und rückwärts ansehen, und rechts steht zu jedem Schritt, was passiert und warum es korrekt ist.
+Auf den Seiten **2ⁿ bis 5.4** läuft je ein Algorithmus auf einer kleinen Formel (n ≤ 8). Du kannst jeden Schritt vorwärts und rückwärts ansehen und nachlesen, was passiert und warum es korrekt ist.
 
-Im **Vergleichsmodus** laufen alle Verfahren auf größeren Formeln. Ihre gemessenen Schrittzahlen erscheinen neben den theoretischen Schranken.`,
-  "help.start.layout": `- **Links:** die Instanz (welche Formel F) und ihre Klauseln. Grüner Rand = unter α erfüllt, rot = falsch, gelb = die gerade gewählte Klausel. Fett und grün sind die wahren Literale.
-- **Mitte:** die Parameter des Algorithmus, darunter die aktuelle Belegung α als Bitkacheln und α₀, die Ziel-Lösung. Rechts daneben stehen d(α, α₀), d*(α) und wie viele Klauseln falsch sind. Darunter folgen die Ansichten des Algorithmus.
-- **Rechts:** „Was passiert gerade?“ erklärt den aktuellen Schritt in Worten. Darunter der Pseudocode mit markierter Zeile, alle Variablen und das Ereignisprotokoll. Ein Klick auf ein Ereignis springt dorthin.
-- **Unten:** zum Anfang, zurück, abspielen, vor, zum Ende, Schieberegler und Geschwindigkeit.`,
+Im **Vergleich** laufen alle Verfahren auf größeren Formeln. Ihre gemessenen Schrittzahlen stehen neben den theoretischen Schranken.`,
+  "help.start.layout": `- **Instanz und Formel:** die Instanz (welche Formel F) und ihre Klauseln. Grüner Rand = unter α erfüllt, rot = falsch, gelb = die gerade gewählte Klausel. Fett und grün sind die wahren Literale.
+- **Algorithmus:** die Parameter des Algorithmus, darunter die aktuelle Belegung α als Bitkacheln und α₀, die Ziel-Lösung. Rechts daneben stehen d(α, α₀), d*(α) und wie viele Klauseln falsch sind. Darunter folgen die Ansichten des Algorithmus.
+- **Was passiert gerade?** erklärt den aktuellen Schritt in Worten. Daneben stehen der Pseudocode mit markierter Zeile, alle Variablen und das Ereignisprotokoll. Ein Klick auf ein Ereignis springt dorthin.
+- **Leiste unten:** zurück, abspielen, vor, Schieberegler und Geschwindigkeit.`,
   "help.start.keys": `- \`→\` und \`←\`: ein Ereignis vor bzw. zurück
 - \`Leertaste\`: abspielen oder anhalten
 - \`Pos1\` und \`Ende\`: zum Anfang bzw. zum Ende
 - Fahre mit der Maus über ein Bedienelement oder eine Zahl: Ein kurzer Tooltip sagt, was es ist.
-- **Anleitung** oben rechts in jeder Ansicht öffnet die ausführliche Hilfe zum Algorithmus, mit einem Knopf, der ein passendes Experiment lädt.`,
-  "help.start.path": `- **5.1 Feste Starts:** Gehe mit \`→\` durch den Rekursionsbaum und lies rechts mit. Hier steckt die Grundidee: Eine falsche Klausel lässt nur k Möglichkeiten.
-- **Theorie:** Die δ-Kurven zeigen, warum kleine Kugeln mit vielen Starts besser sind.
+- **Anleitung** (auf dem Handy das Fragezeichen) öffnet die ausführliche Hilfe zum Algorithmus, mit einem Knopf, der ein passendes Experiment lädt.`,
+  "help.start.path": `- **5.1 Feste Starts:** Gehe mit \`→\` durch den Rekursionsbaum und lies mit. Hier steckt die Grundidee: Eine falsche Klausel lässt nur k Möglichkeiten.
+- **Theorie** (unter mehr): Die δ-Kurven zeigen, warum kleine Kugeln mit vielen Starts besser sind.
 - **5.2 und 5.3:** dieselbe Suche, aber von vielen kleinen Kugeln aus, einmal zufällig, einmal mit einem Code.
 - **5.4 Schöning:** der Random Walk und seine Markov-Kette.
-- **Vergleich:** alle Verfahren auf großen Formeln, gemessen gegen die Theorie.`,
+- **Vergleich** (unter mehr): alle Verfahren auf großen Formeln, gemessen gegen die Theorie.`,
 
   "help.naive.what":
     "Die naive Suche probiert alle 2ⁿ Belegungen durch, bis eine F erfüllt. Jede getestete Belegung kostet eine **Auswertung**. Sie ist der Maßstab, an dem sich alle Verfahren aus Kapitel 5 messen: Laufzeit O*(2ⁿ).",
-  "help.naive.controls": `- **Reihenfolge:** _lexikographisch_ (0000, 0001, 0010, …), _Gray-Code_ (aufeinanderfolgende Belegungen unterscheiden sich in genau einem Bit, also genau ein Flip pro Schritt; so arbeitet der Vergleichsmodus) oder _zufällig_ (eine zufällige Reihenfolge).
+  "help.naive.controls": `- **Reihenfolge:** _lexikographisch_ (0000, 0001, 0010, …), _Gray-Code_ (aufeinanderfolgende Belegungen unterscheiden sich in genau einem Bit, also genau ein Flip pro Schritt; so arbeitet der Vergleich) oder _zufällig_ (eine zufällige Reihenfolge).
 - **Seed:** nur bei zufälliger Reihenfolge. Gleicher Seed = gleiche Reihenfolge.`,
-  "help.naive.visuals": `- **Gitter:** alle 2ⁿ Belegungen, Zeile für Zeile in lexikographischer Ordnung. Blau = gerade getestet, grau = schon getestet, weiß = noch offen. Die kleine Zahl ist die Testreihenfolge.
+  "help.naive.visuals": `- **Gitter:** alle 2ⁿ Belegungen, Zeile für Zeile in lexikographischer Ordnung. Lila = gerade getestet, grau = schon getestet, weiß = noch offen. Die kleine Zahl ist die Testreihenfolge.
 - **Grüner Rahmen:** eine Lösung. Die Lösungen sind vorab bekannt, weil die App für kleine n alle Belegungen aufzählt.
 - **Bitkacheln:** α. Mit Gray-Code kippt bei jedem Schritt genau eine Kachel.`,
   "help.naive.experiment":
@@ -572,9 +575,9 @@ Algorithmus 5.1 ruft localsearch von 0ⁿ und von 1ⁿ aus auf, jeweils mit Radi
 - **Klauselwahl:** welche falsche Klausel verzweigt wird. _Erste_ (kleinster Index, wie im Buchbeispiel), _kürzeste_ (die mit den wenigsten flipbaren Variablen, nützlich mit Einfrieren) oder _zufällig_. Alle drei sind korrekt.
 - **Einfrieren** (S. 97): Eine Variable, die auf dem aktuellen Pfad schon geflippt wurde, wird darunter nicht noch einmal geflippt. Das spart die Rückflips, ohne Lösungen zu verlieren.
 - **Kugeln anzeigen:** blendet die Ansicht der Hamming-Kugeln ein oder aus.`,
-  "help.fixed.visuals": `- **Rekursionsbaum:** Jeder Knoten ist ein Aufruf \`localsearch(α, p)\`, jede Kante ein Flip (x₂ heißt „flippe x₂“). Blau gefüllt = aktueller Aufruf, hellblau = Aufrufe auf dem Pfad dorthin (der Rekursionsstapel), blass mit ✗ = gescheitert, grün mit ✓ = Lösung gefunden. Gestrichelte gelbe Kanten mit ↩ sind **Rückflips**: Die Variable wurde auf diesem Pfad schon einmal geflippt. Links steht der Restradius jeder Ebene. Bei mehr als 243 Blättern werden fertige Teilbäume zu Dreiecken mit „+Anzahl“ zusammengefasst.
+  "help.fixed.visuals": `- **Rekursionsbaum:** Jeder Knoten ist ein Aufruf \`localsearch(α, p)\`, jede Kante ein Flip (x₂ heißt „flippe x₂“). Lila gefüllt = aktueller Aufruf, helllila = Aufrufe auf dem Pfad dorthin (der Rekursionsstapel), blass mit ✗ = gescheitert, grün mit ✓ = Lösung gefunden. Gestrichelte gelbe Kanten mit ↩ sind **Rückflips**: Die Variable wurde auf diesem Pfad schon einmal geflippt. Links steht der Restradius jeder Ebene. Bei mehr als 243 Blättern werden fertige Teilbäume zu Dreiecken mit „+Anzahl“ zusammengefasst.
 - **Hamming-Kugeln:** Für n ≤ 5 der echte Hyperwürfel, geordnet nach der Anzahl der Einsen (0ⁿ unten, 1ⁿ oben); Kanten verbinden Belegungen mit Abstand 1. Blau = Kugel um 0ⁿ, orange = Kugel um 1ⁿ, halb und halb = in beiden. Der schwarze Ring ist α, die grüne Raute eine Lösung. Für größere n zeigt die symbolische Ansicht das Bild aus dem Buch. Die Kreisflächen sind proportional zur Kugelgröße, und die Zahlen daneben sind exakt.
-- **Bitkacheln:** Gelb unterstrichene Variablen gehören zur gewählten Klausel; der blaue Rahmen markiert das zuletzt geflippte Bit.`,
+- **Bitkacheln:** Gelb unterstrichene Variablen gehören zur gewählten Klausel; der lila Rahmen markiert das zuletzt geflippte Bit.`,
   "help.fixed.experiment":
     "Lade das Experiment: n = 6 mit der eingepflanzten Lösung α₀ = 011010, die von 0ⁿ und von 1ⁿ jeweils Abstand 3 hat. Mit **p = 1** gehe mit `→` bis zur ersten Rückgabe false bei p = 0 (Backtracking) und beobachte, wie der Baum gescheiterte Zweige verblassen lässt. Stelle dann **p = 3** ein: Jetzt liegt α₀ in der Kugel um 0ⁿ. Schalte zuletzt **Einfrieren** ein und vergleiche die Zahl der Aufrufe.",
   "help.fixed.result":
@@ -603,7 +606,7 @@ Gute Codes für großes n erhält man, indem man einen kleinen Code der Länge n
 - Ist n kein Vielfaches von n₀, bekommt der letzte Block der Länge n mod n₀ einen eigenen Code mit Radius ⌊R · (n mod n₀)/n₀⌋.
 - **Klauselwahl** und **Einfrieren** wie in 5.1.`,
   "help.code.visuals": `- **Code-Tabelle:** jeder Block mit Länge, Radius, Codegröße |C₀| und Hamming-Schranke, also der Mindestgröße jedes Codes. Daneben |C| als Produkt der Blockgrößen, der Gesamtradius p, die Kosten im schlimmsten Fall und die Prüfung, dass wirklich jede Belegung überdeckt ist.
-- **Codewörter:** blau = aktueller Start, grau = schon durchsucht.
+- **Codewörter:** lila = aktueller Start, grau = schon durchsucht.
 - **Kugeln** und **Baum** wie in 5.2, nur sind die Mittelpunkte jetzt fest. Noch nicht benutzte Codewörter sind als graue Quadrate bzw. gestrichelte Kreise zu sehen.`,
   "help.code.experiment":
     "Lade das Experiment: eine unerfüllbare Formel mit n = 8 und dem Code (4, 1). Er hat 4 · 4 = 16 Wörter und Radius p = 1 + 1 = 2. Spiele bis zum Ende: Die Auswertungszahl ist genau 16 · (1 + 3 + 9) = 208. Wechsle dann auf (8, 2) und vergleiche Codegröße und Kosten.",
@@ -619,11 +622,11 @@ Weil jede Lösung α₀ die Klausel K erfüllt, trifft der Flip mit Wahrscheinli
 - **Klauselwahl:** _erste_ oder _zufällige_ falsche Klausel. Die Analyse gilt für jede Wahl, denn es zählt nur der Zufall beim Literal.
 - **Start bei Abstand d:** Jeder Lauf beginnt genau im Abstand d von α₀ (das Ereignis E₁ aus dem Buch). So lässt sich die Markov-Kette gezielt beobachten.
 - **Seed:** bestimmt Startbelegungen und Flips.`,
-  "help.walk.visuals": `- **Random Walk:** oben α nach jedem Schritt als Bitraster (Spalten = Schritte, Zeilen = Variablen, dunkel = 1). Rot umrandete Zellen weichen von α₀ ab, die blau umrandete wird als Nächstes geflippt. Gepunktete Linien markieren Restarts. Darunter stehen der echte Abstand d(α, α₀) (durchgezogen) und der Zustand j der Markov-Kette (gestrichelt).
-- **Markov-Kette:** Zustände 0 … n + L. Von j geht es mit Wahrscheinlichkeit 1/k nach j − 1 und mit (k − 1)/k nach j + 1. Der blaue Kreis ist j, das grüne Dreieck der echte Abstand d. Es gilt immer d ≤ j: Die Kette ist eine pessimistische Kopie des Walks.
-- **Restart-Kurve:** für den aktuellen Lauf die exakte Wahrscheinlichkeit, Zustand 0 nach genau s Flips zum ersten Mal zu erreichen; der aktuelle Schritt ist blau. Die Summe q ist die Erfolgswahrscheinlichkeit des Laufs in diesem Modell.`,
+  "help.walk.visuals": `- **Random Walk:** oben α nach jedem Schritt als Bitraster (Spalten = Schritte, Zeilen = Variablen, dunkel = 1). Rot umrandete Zellen weichen von α₀ ab, die lila umrandete wird als Nächstes geflippt. Gepunktete Linien markieren Restarts. Darunter stehen der echte Abstand d(α, α₀) (durchgezogen) und der Zustand j der Markov-Kette (gestrichelt).
+- **Markov-Kette:** Zustände 0 … n + L. Von j geht es mit Wahrscheinlichkeit 1/k nach j − 1 und mit (k − 1)/k nach j + 1. Der lila Kreis ist j, das grüne Dreieck der echte Abstand d. Es gilt immer d ≤ j: Die Kette ist eine pessimistische Kopie des Walks.
+- **Restart-Kurve:** für den aktuellen Lauf die exakte Wahrscheinlichkeit, Zustand 0 nach genau s Flips zum ersten Mal zu erreichen; der aktuelle Schritt ist lila. Die Summe q ist die Erfolgswahrscheinlichkeit des Laufs in diesem Modell.`,
   "help.walk.experiment":
-    "Lade das Experiment: n = 8, und jeder Lauf startet im Abstand d = 2 von α₀. Gehe mit `→` durch die Flips und lies rechts, ob ein Flip ein **Treffer** war (j sinkt) oder nicht. Achte darauf, dass d oft schneller sinkt als j. Schalte danach „Start bei Abstand d“ aus, um zufällige Starts zu sehen.",
+    "Lade das Experiment: n = 8, und jeder Lauf startet im Abstand d = 2 von α₀. Gehe mit `→` durch die Flips und lies, ob ein Flip ein **Treffer** war (j sinkt) oder nicht. Achte darauf, dass d oft schneller sinkt als j. Schalte danach „Start bei Abstand d“ aus, um zufällige Starts zu sehen.",
   "help.walk.result":
     "Die Kette erreicht 0 aus Zustand j mit Wahrscheinlichkeit etwa (1/(k − 1))ʲ. Gemittelt über den zufälligen Start ergibt das pro Lauf q ≈ (k/(2(k − 1)))ⁿ, für 3-SAT (3/4)ⁿ. Mit t = c · (2(1 − 1/k))ⁿ Läufen ist die Laufzeit O*((4/3)ⁿ) für 3-SAT, die beste in diesem Kapitel.",
 
@@ -631,13 +634,13 @@ Weil jede Lösung α₀ die Klausel K erfüllt, trifft der Flip mit Wahrscheinli
     "Vier Werkzeuge zu den Rechnungen des Kapitels. Alle Kurven sind exakt berechnet, die Flip-Simulation läuft wirklich.",
   "help.theory.visuals": `- **Blinder Flip und Klausel-Flip:** Warum lokale Suche falsche Klauseln benutzt. Ein blinder Flip verkleinert den Abstand d nur mit Wahrscheinlichkeit d/n, ein Flip aus einer falschen Klausel mit mindestens 1/k. Die Balken sind simulierte Häufigkeiten, die schwarzen Striche die exakten Werte.
 - **δ-Kurven:** 2^h(δ) ist die Basis der Kugelgröße, k^δ die der Kosten von localsearch. 2^(1 − h(δ)) · k^δ ist die Basis von 5.2; das Minimum liegt bei δ = 1/(k + 1).
-- **Restart-Kurve** (S. 106): exakte Wahrscheinlichkeit, dass die Markov-Kette nach genau s Schritten zum ersten Mal 0 erreicht. Blau sind die Schritte innerhalb eines Laufs der Länge L.
+- **Restart-Kurve** (S. 106): exakte Wahrscheinlichkeit, dass die Markov-Kette nach genau s Schritten zum ersten Mal 0 erreicht. Lila sind die Schritte innerhalb eines Laufs der Länge L.
 - **k-Tabelle:** Basis a (Laufzeit aⁿ) und Exponent b = log₂ a (Laufzeit 2^(bn)) für 5.2 und 5.4.`,
   "help.theory.experiment":
     "Stelle in der Restart-Kurve „zufällig“, n = 20 und L = n ein und lies q ab. Schalte auf L = 3n: q wächst nur um einen Faktor von etwa 1.6. Länger laufen lohnt sich kaum, neu starten schon.",
 
   "help.compare.what":
-    "Der Vergleichsmodus gibt allen Algorithmen **dieselbe Formel** und zählt echte Auswertungen: naiv eine getestete Belegung, localsearch einen Aufruf, Schöning einen Schritt des Walks. Gestrichelt sind die exakten Worst-Case-Zahlen der Theorie. Gerechnet wird in einem Web Worker, die Oberfläche bleibt bedienbar.",
+    "Der Vergleich gibt allen Algorithmen **dieselbe Formel** und zählt echte Auswertungen: naiv eine getestete Belegung, localsearch einen Aufruf, Schöning einen Schritt des Walks. Gestrichelt sind die exakten Worst-Case-Zahlen der Theorie. Gerechnet wird in einem Web Worker, die Oberfläche bleibt bedienbar.",
   "help.compare.controls": `- **Typ:** _unerfüllbar_ zeigt den schlimmsten Fall. Jedes Verfahren durchläuft seine ganze Suche, und die gemessenen Zahlen müssen exakt den Formeln entsprechen (✓ in der Tabelle). _Erfüllbar_ zeigt typische Läufe mit eingepflanzter Lösung, die meist viel früher fertig sind.
 - **k, n von/bis/Schritt, m/n:** die Formelgröße. m/n ist die Klauseldichte; die Vorgabe ist die Erfüllbarkeitsschwelle (4.26 für k = 3).
 - **Wiederholungen:** nur bei erfüllbaren Formeln. Pro n werden so viele verschiedene Formeln erzeugt; gezeigt werden Median und mittlere 50 %.

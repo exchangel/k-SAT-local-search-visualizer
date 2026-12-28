@@ -10,9 +10,9 @@ import type { ViewCtx } from "./types";
 interface Ball {
   center: number;
   p: number;
-  /** Ball currently being searched. */
+  /** ball currently being searched. */
   active: boolean;
-  /** Not yet used by the algorithm (5.3: code words still to come). */
+  /** not yet used by the algorithm (5.3: code words still to come). */
   pending: boolean;
   slot: 0 | 1 | null;
 }
@@ -75,7 +75,7 @@ function collectBalls(ctx: ViewCtx): { balls: Ball[]; p: number } {
   };
 }
 
-/** Hamming balls: the real hypercube for n ≤ 5, the book's symbolic picture otherwise. */
+/** hamming balls: the real hypercube for n ≤ 5, the book's symbolic picture otherwise. */
 export function renderBalls(
   el: HTMLElement,
   ctx: ViewCtx,
@@ -101,7 +101,6 @@ export function renderBalls(
       ? segmented({
           label: t("balls.view"),
           tip: t("balls.view.tip"),
-          compact: true,
           value: settings.ballView,
           options: [
             { value: "real", label: t("balls.real") },
@@ -295,7 +294,7 @@ function symbolic(
     ),
   );
   const area = (W - 2 * pad) * (H - 2 * pad);
-  // Circle area ∝ ball size: makes the share of {0,1}ⁿ visible. Positions are illustrative only.
+  // circle area ∝ ball size: makes the share of {0,1}ⁿ visible. positions are illustrative only.
   const R = Math.max(
     6,
     Math.sqrt(((ballSize(n, p) / 2 ** n) * area) / Math.PI),
@@ -320,7 +319,7 @@ function symbolic(
     if (algo === "ls-fixed")
       return { x: i === 0 ? W * 0.32 : W * 0.68, y: H / 2 };
     const rng = mulberry32(b.center * 2654435761 + 7);
-    // Keep small balls fully inside the rectangle; large ones are centered more tightly.
+    // keep small balls fully inside the rectangle; large ones are centered more tightly.
     const mx = Math.min(R, (W - 2 * pad) / 2);
     const my = Math.min(R, (H - 2 * pad) / 2);
     return {

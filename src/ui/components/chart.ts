@@ -12,15 +12,15 @@ export interface Series {
   color: string;
   points: Pt[];
   dashed?: boolean;
-  /** Shaded band (e.g. IQR) drawn behind the line. */
+  /** shaded band (e.g. IQR) drawn behind the line. */
   band?: { x: number; lo: number; hi: number }[];
-  /** Points drawn as hollow markers (e.g. aborted runs). */
+  /** points drawn as hollow markers (e.g. aborted runs). */
   hollow?: Pt[];
-  /** Hide from the legend (e.g. a theory curve that shares the legend entry of its algorithm). */
+  /** hide from the legend (e.g. a theory curve that shares the legend entry of its algorithm). */
   noLegend?: boolean;
-  /** Draw dots on every point. */
+  /** draw dots on every point. */
   dots?: boolean;
-  /** Label at the line end. */
+  /** label at the line end. */
   endLabel?: boolean;
 }
 
@@ -39,18 +39,16 @@ export interface ChartOpts {
   x: Axis;
   y: Axis;
   series: Series[];
-  /** Vertical marker lines (e.g. restarts, the minimum). */
+  /** vertical marker lines (e.g. restarts, the minimum). */
   vlines?: { x: number; label?: string }[];
-  /** Extra annotated points. */
+  /** extra annotated points. */
   marks?: { x: number; y: number; label: string }[];
-  /** Tooltip row formatter for hovering an x position. */
-  tooltip?: (
-    x: number,
-  ) => {
+  /** tooltip row formatter for hovering an x position. */
+  tooltip?: (x: number) => {
     title: string;
     rows: { color: string; label: string; value: string; dashed?: boolean }[];
   } | null;
-  /** Snap the crosshair to these x values. */
+  /** snap the crosshair to these x values. */
   hoverXs?: number[];
   ariaLabel: string;
   legend?: boolean;
@@ -80,7 +78,7 @@ export function logTicks(min: number, max: number): number[] {
   return out;
 }
 
-/** A single-axis line chart with optional bands, crosshair and tooltip. Returns a figure element. */
+/** a single-axis line chart with optional bands, crosshair and tooltip. returns a figure element. */
 export function lineChart(o: ChartOpts): HTMLElement {
   const W = o.width ?? 640;
   const H = o.height;
@@ -368,7 +366,7 @@ export interface BarOpts {
   tooltip: (b: { x: number; y: number }) => string;
 }
 
-/** Simple column chart for probabilities per step. */
+/** simple column chart for probabilities per step. */
 export function barChart(o: BarOpts): HTMLElement {
   const W = o.width ?? 640;
   const H = o.height;

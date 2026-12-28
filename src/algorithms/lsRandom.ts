@@ -8,11 +8,11 @@ import type { RunOptions } from "./run";
 import { Run, guarded } from "./run";
 
 export interface LsRandomParams extends LocalSearchOptions {
-  /** Radius as a fraction of n; p = ⌊δn⌋. */
+  /** radius as a fraction of n; p = ⌊δn⌋. */
   delta: number;
-  /** Safety constant: t = ⌈c · 2ⁿ / |H_p|⌉ gives error probability ≤ e^{-c}. */
+  /** safety constant: t = ⌈c · 2ⁿ / |H_p|⌉ gives error probability ≤ e^{-c}. */
   c: number;
-  /** Overrides the derived t when set. */
+  /** overrides the derived t when set. */
   t: number | null;
 }
 
@@ -32,7 +32,7 @@ export function lsRandomStarts(
   );
 }
 
-/** Section 5.2: localsearch from t uniformly random start assignments. */
+/** section 5.2: localsearch from t uniformly random start assignments. */
 export function lsRandom(
   f: Formula,
   params: LsRandomParams,

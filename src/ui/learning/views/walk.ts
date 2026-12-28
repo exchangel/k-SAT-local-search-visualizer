@@ -102,7 +102,7 @@ export function renderWalk(el: HTMLElement, ctx: ViewCtx): void {
       );
     }
   });
-  // Restart markers span raster and chart.
+  // restart markers span raster and chart.
   for (const r of restarts) {
     if (r < first) continue;
     const x = left + (r - first) * cell;
@@ -133,7 +133,7 @@ export function renderWalk(el: HTMLElement, ctx: ViewCtx): void {
     );
   }
   const segs = (key: "d" | "j") => {
-    // One polyline per run so the line breaks at restarts.
+    // one polyline per run so the line breaks at restarts.
     const out: SVGElement[] = [];
     let cur: string[] = [];
     let run = -1;

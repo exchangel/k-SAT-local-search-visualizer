@@ -11,7 +11,7 @@ export interface LsCodeParams extends LocalSearchOptions {
   R: number;
 }
 
-/** Section 5.3: localsearch from every word of a covering code; deterministic. */
+/** section 5.3: localsearch from every word of a covering code; deterministic. */
 export function lsCode(
   f: Formula,
   params: LsCodeParams,

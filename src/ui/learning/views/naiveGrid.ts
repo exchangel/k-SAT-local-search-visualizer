@@ -2,7 +2,7 @@ import { t } from "../../../i18n";
 import { fmtInt, h } from "../../components/dom";
 import type { ViewCtx } from "./types";
 
-/** All 2ⁿ assignments as a grid; tested ones are greyed out, solutions are marked. */
+/** all 2ⁿ assignments as a grid; tested ones are greyed out, solutions are marked. */
 export function renderNaiveGrid(el: HTMLElement, ctx: ViewCtx): void {
   const { session, index } = ctx;
   const n = session.formula.n;
@@ -18,8 +18,13 @@ export function renderNaiveGrid(el: HTMLElement, ctx: ViewCtx): void {
     }
   }
   const sol = new Set(session.solutions);
-  const cols = 2 ** Math.ceil(n / 2);
   const labels = n <= 6;
+  // a label needs about 7px per bit
+  const room = Math.floor((el.clientWidth || 600) / (labels ? n * 7 + 12 : 16));
+  const cols = Math.min(
+    2 ** Math.ceil(n / 2),
+    2 ** Math.floor(Math.log2(room)),
+  );
   const grid = h("div", {
     class: `naive-grid${labels ? "" : " compact"}`,
     style: `--cols:${cols}`,

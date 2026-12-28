@@ -6,8 +6,8 @@ import { schoeningRuns } from "../algorithms/schoening";
 import { treeSize } from "../core/hamming";
 
 /**
- * Exact evaluation counts on unsatisfiable k-CNF formulas (all clauses of width k, no freezing).
- * On such formulas every branch fails, so the measured counts must match these numbers exactly.
+ * exact evaluation counts on unsatisfiable k-CNF formulas (all clauses of width k, no freezing).
+ * on such formulas every branch fails, so the measured counts must match these numbers exactly.
  */
 export function worstCaseEvals(
   id: AlgoId,

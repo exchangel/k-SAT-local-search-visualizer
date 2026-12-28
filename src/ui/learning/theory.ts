@@ -40,7 +40,7 @@ const RATIO: Record<number, number> = {
   8: 176.5,
 };
 
-/** The four extra panels of the learning mode. */
+/** the four extra panels of the learning mode. */
 export function renderTheory(root: HTMLElement): void {
   const panels = [flipPanel(), deltaPanel(), restartPanel(), kTablePanel()];
   root.replaceChildren(h("div", { class: "theory-grid" }, panels));
@@ -63,18 +63,14 @@ function panel(
 }
 
 function chartWidth(): number {
+  const page = document.documentElement.clientWidth;
   return Math.min(
     640,
-    Math.max(
-      320,
-      window.innerWidth < 1100
-        ? window.innerWidth - 80
-        : (window.innerWidth - 120) / 2,
-    ),
+    Math.max(320, page < 1100 ? page - 66 : (page - 120) / 2),
   );
 }
 
-/** Blind flip vs. clause flip: how often does one flip reduce the distance to α₀? */
+/** blind flip vs. clause flip: how often does one flip reduce the distance to α₀? */
 function flipPanel(): HTMLElement {
   const st = state.flip;
   const body = h("div");
@@ -90,10 +86,10 @@ function flipPanel(): HTMLElement {
     let clauseTrials = 0;
     for (let i = 0; i < st.trials; i++) {
       const a = bitsAtDistance(a0, st.d, rng);
-      // Blind: any variable, uniformly.
+      // blind: any variable, uniformly.
       const v = rng.int(n);
       if (a[v] !== a0[v]) blindDown++;
-      // Clause flip: a random literal of a random falsified clause.
+      // clause flip: a random literal of a random falsified clause.
       ev.setAlpha(a);
       if (ev.isSat()) continue;
       const c = ev.clauses[ev.randomFalse(rng)];
@@ -179,7 +175,6 @@ function flipPanel(): HTMLElement {
       segmented({
         label: "k",
         value: String(st.k) as "3",
-        compact: true,
         options: ["3", "4", "5"].map((x) => ({ value: x as "3", label: x })),
         onChange: (v) => ((st.k = Number(v)), re()),
       }),
@@ -191,9 +186,7 @@ function flipPanel(): HTMLElement {
         tip: t("th.flip.d.tip"),
         onInput: (v) => ((st.d = Math.min(v, st.n)), re()),
       }),
-      button(t("th.flip.again"), () => ((st.seed += 1), re()), {
-        kind: "ghost",
-      }),
+      button(t("th.flip.again"), () => ((st.seed += 1), re())),
     ],
     body,
   );
@@ -278,7 +271,6 @@ function deltaPanel(): HTMLElement {
       segmented({
         label: "k",
         value: String(st.k) as "3",
-        compact: true,
         options: ["3", "4", "5", "6"].map((x) => ({
           value: x as "3",
           label: x,
@@ -290,7 +282,7 @@ function deltaPanel(): HTMLElement {
   );
 }
 
-/** Restart curve (p. 106): P(chain first reaches 0 after exactly s flips). */
+/** restart curve (p. 106): P(chain first reaches 0 after exactly s flips). */
 function restartPanel(): HTMLElement {
   const st = state.restart;
   const body = h("div");
@@ -367,14 +359,12 @@ function restartPanel(): HTMLElement {
     segmented({
       label: "k",
       value: String(st.k) as "3",
-      compact: true,
       options: ["3", "4", "5"].map((x) => ({ value: x as "3", label: x })),
       onChange: (v) => ((st.k = Number(v)), draw()),
     }),
     segmented({
       label: "L",
       value: String(st.Lf) as "1" | "3",
-      compact: true,
       options: [
         { value: "1" as const, label: "n" },
         { value: "3" as const, label: "3n" },
@@ -384,7 +374,6 @@ function restartPanel(): HTMLElement {
     segmented({
       label: t("th.restart.start"),
       value: st.start,
-      compact: true,
       options: [
         {
           value: "binomial",
@@ -444,6 +433,11 @@ function kTablePanel(): HTMLElement {
     t("th.k.title"),
     t("th.k.intro"),
     [],
-    h("div", {}, table, h("p", { class: "takeaway" }, t("th.k.takeaway"))),
+    h(
+      "div",
+      {},
+      h("div", { class: "table-wrap" }, table),
+      h("p", { class: "takeaway" }, t("th.k.takeaway")),
+    ),
   );
 }

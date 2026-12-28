@@ -1,5 +1,5 @@
 /**
- * One floating tooltip for every element with data-tip. A single positioned element avoids
+ * one floating tooltip for every element with data-tip. a single positioned element avoids
  * clipping by scrolling panels, which CSS-only tooltips suffer from.
  */
 export function installTooltips(): void {
@@ -35,12 +35,14 @@ export function installTooltips(): void {
 
   document.addEventListener("pointerover", (e) => {
     const el = find(e.target);
+    // a tap on a button does its job, the box would only stay in the way
+    if (e.pointerType !== "mouse" && el?.closest("button, a, select")) return;
     if (el && el !== current) show(el);
     else if (!el) hide();
   });
   document.addEventListener("focusin", (e) => {
     const el = find(e.target);
-    // Only keyboard focus shows a tooltip; a mouse click should not leave one behind.
+    // only keyboard focus shows a tooltip; a mouse click should not leave one behind.
     if (el && (e.target as Element).matches(":focus-visible")) show(el);
   });
   document.addEventListener("focusout", hide);

@@ -3,11 +3,11 @@ import type { ClauseChoice } from "./types";
 
 export interface LocalSearchOptions {
   choice: ClauseChoice;
-  /** "Einfrieren" (p. 97): a variable flipped on the current path is never flipped again below it. */
+  /** "einfrieren" (p. 97): a variable flipped on the current path is never flipped again below it. */
   freeze: boolean;
 }
 
-/** Per-run scratch arrays for localsearch: frozen variables and flips on the current path. */
+/** per-run scratch arrays for localsearch: frozen variables and flips on the current path. */
 export interface LsScratch {
   frozen: Uint8Array;
   onPath: Uint8Array;
@@ -29,7 +29,7 @@ function chooseClause(
 }
 
 /**
- * localsearch(F, α, p) from Section 5.1: is there a solution within Hamming distance p of α?
+ * localsearch(F, α, p) from section 5.1: is there a solution within hamming distance p of α?
  * α lives in run.ev; it is restored before returning false, so the caller sees its own α again.
  */
 export function localSearch(

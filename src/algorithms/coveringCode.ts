@@ -4,8 +4,8 @@ import { ballSize } from "../core/hamming";
 const cache = new Map<string, number[]>();
 
 /**
- * Greedy covering code: repeatedly take the word whose ball covers the most uncovered words
- * (ties: smallest index). Not optimal, but small enough to compute for n₀ ≤ 12.
+ * greedy covering code: repeatedly take the word whose ball covers the most uncovered words
+ * (ties: smallest index). not optimal, but small enough to compute for n₀ ≤ 12.
  */
 export function greedyCode(n0: number, R: number): number[] {
   const key = `${n0}/${R}`;
@@ -45,13 +45,13 @@ export interface CodeBlock {
 export interface CodePlan {
   n: number;
   blocks: CodeBlock[];
-  /** Total covering radius = Σ block radii; localsearch runs with this p. */
+  /** total covering radius = Σ block radii; localsearch runs with this p. */
   p: number;
   size: number;
 }
 
 /**
- * Covering code for {0,1}ⁿ: the (n₀, R) code concatenated over ⌊n/n₀⌋ blocks. A last block of
+ * covering code for {0,1}ⁿ: the (n₀, R) code concatenated over ⌊n/n₀⌋ blocks. a last block of
  * length r = n mod n₀ gets its own code with radius ⌊R·r/n₀⌋, so the radius stays ≈ (R/n₀)·n.
  */
 export function codePlan(n: number, n0: number, R: number): CodePlan {
@@ -71,7 +71,7 @@ export function codePlan(n: number, n0: number, R: number): CodePlan {
   };
 }
 
-/** Code words of the concatenated code, in lexicographic order of block indices. */
+/** code words of the concatenated code, in lexicographic order of block indices. */
 export function* codeWords(plan: CodePlan): Generator<Uint8Array> {
   const idx = new Array<number>(plan.blocks.length).fill(0);
   for (;;) {
@@ -88,6 +88,6 @@ export function* codeWords(plan: CodePlan): Generator<Uint8Array> {
   }
 }
 
-/** Hamming (sphere-packing) lower bound on the size of any covering code of length n, radius R. */
+/** hamming (sphere-packing) lower bound on the size of any covering code of length n, radius R. */
 export const hammingBound = (n: number, R: number): number =>
   Math.ceil(2 ** n / ballSize(n, R));

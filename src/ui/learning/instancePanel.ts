@@ -23,7 +23,7 @@ export interface InstanceApi {
   update: (mutate: (s: LearnSettings) => void) => void;
 }
 
-/** Instance controls: type, n, k, m, seed, α₀ and manual input. */
+/** instance controls: type, n, k, m, seed, α₀ and manual input. */
 export function buildInstanceControls(api: InstanceApi): HTMLElement {
   const inst = api.settings.instance;
   const set = (mutate: (s: LearnSettings) => void) =>
@@ -109,7 +109,7 @@ export function buildInstanceControls(api: InstanceApi): HTMLElement {
           "button",
           {
             type: "button",
-            class: "btn btn-icon",
+            class: "btn ghost small btn-icon",
             "aria-label": t("inst.reroll"),
             "data-tip": t("inst.reroll"),
             onclick: () =>
@@ -181,7 +181,7 @@ export function buildInstanceControls(api: InstanceApi): HTMLElement {
   return box;
 }
 
-/** Solutions and the choice of α₀ for non-planted instances. */
+/** solutions and the choice of α₀ for non-planted instances. */
 export function buildSolutions(api: InstanceApi): HTMLElement {
   const { session } = api;
   const n = session.formula.n;
@@ -233,7 +233,7 @@ export interface FormulaList {
   update: (alpha: string | null, selected: number) => void;
 }
 
-/** Clause list colored by the state under α; the selected clause is highlighted. */
+/** clause list colored by the state under α; the selected clause is highlighted. */
 export function buildFormulaList(session: Session): FormulaList {
   const f = session.formula;
   const summary = h("p", { class: "formula-summary", "aria-live": "polite" });

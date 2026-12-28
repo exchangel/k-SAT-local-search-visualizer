@@ -1,6 +1,6 @@
 export type ClauseChoice = "first" | "shortest" | "random";
 
-/** Events every algorithm emits in learning mode. The views only replay these. */
+/** events every algorithm emits in learning mode. the views only replay these. */
 export type Ev =
   | { type: "start"; alpha: string; index: number; total: number; p: number }
   | {
@@ -32,7 +32,7 @@ export type Ev =
   | { type: "success"; alpha: string }
   | { type: "fail"; cut: boolean };
 
-/** State after the event, so the views can jump to any index without replaying. */
+/** state after the event, so the views can jump to any index without replaying. */
 export interface Snap {
   alpha: string;
   line: string;
@@ -57,7 +57,7 @@ export interface RunResult {
   solution: string | null;
   evals: number;
   flips: number;
-  /** Stopped by the evaluation budget (comparison) or the event limit (learning). */
+  /** stopped by the evaluation budget (comparison) or the event limit (learning). */
   aborted: boolean;
 }
 

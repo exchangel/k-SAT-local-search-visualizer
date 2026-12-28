@@ -51,7 +51,7 @@ const TITLES: Record<HelpTopic, Key> = {
   compare: "mode.compare",
 };
 
-/** Settings for the "load experiment" button of each algorithm's help. */
+/** settings for the "load experiment" button of each algorithm's help. */
 export const EXPERIMENTS: Partial<
   Record<HelpTopic, (s: LearnSettings) => void>
 > = {
@@ -128,7 +128,7 @@ export function closeHelp(): void {
   lastFocus?.focus();
 }
 
-/** Opens the help drawer for a topic. `onExperiment` loads the suggested first experiment. */
+/** opens the help drawer for a topic. `onExperiment` loads the suggested first experiment. */
 export function openHelp(topic: HelpTopic, onExperiment?: () => void): void {
   closeHelp();
   lastFocus = document.activeElement as HTMLElement | null;
@@ -136,7 +136,7 @@ export function openHelp(topic: HelpTopic, onExperiment?: () => void): void {
     "button",
     {
       type: "button",
-      class: "btn btn-icon",
+      class: "btn ghost small btn-icon",
       "aria-label": t("help.close"),
       onclick: closeHelp,
     },
@@ -151,7 +151,7 @@ export function openHelp(topic: HelpTopic, onExperiment?: () => void): void {
           "button",
           {
             type: "button",
-            class: "btn btn-primary",
+            class: "btn small",
             onclick: () => {
               onExperiment();
               closeHelp();

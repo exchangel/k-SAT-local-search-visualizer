@@ -1,4 +1,4 @@
-/** A literal is +v (x_v) or -v (¬x_v), with variables numbered 1..n as in the book. */
+/** a literal is +v (x_v) or -v (¬x_v), with variables numbered 1..n as in the book. */
 export type Literal = number;
 export type Clause = Literal[];
 
@@ -9,7 +9,7 @@ export interface Formula {
 
 export const varOf = (l: Literal): number => Math.abs(l);
 
-/** Assignments are arrays of 0/1 where index i holds x_{i+1}. */
+/** assignments are arrays of 0/1 where index i holds x_{i+1}. */
 export function literalTrue(l: Literal, alpha: ArrayLike<number>): boolean {
   return l > 0 ? alpha[l - 1] === 1 : alpha[-l - 1] === 0;
 }

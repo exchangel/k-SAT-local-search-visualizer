@@ -6,7 +6,7 @@ export interface CompareConfig {
   nStep: number;
   k: number;
   instance: "planted" | "unsat";
-  /** Clauses per variable, m = round(ratio · n). */
+  /** clauses per variable, m = round(ratio · n). */
   ratio: number;
   c: number;
   reps: number;

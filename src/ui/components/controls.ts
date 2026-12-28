@@ -5,7 +5,7 @@ const nextId = () => `c${++uid}`;
 
 interface Base {
   label: string;
-  /** Short tooltip; repeats the key sentence from the help panel. */
+  /** short tooltip; repeats the key sentence from the help panel. */
   tip?: string;
 }
 
@@ -65,14 +65,13 @@ export interface SegmentedOpts<T extends string> extends Base {
   options: Option<T>[];
   value: T;
   onChange: (v: T) => void;
-  compact?: boolean;
 }
 
-/** A row of mutually exclusive buttons (radio group). */
+/** a row of mutually exclusive buttons (radio group). */
 export function segmented<T extends string>(o: SegmentedOpts<T>): HTMLElement {
   const id = nextId();
   const group = h("div", {
-    class: `seg${o.compact ? " seg-compact" : ""}`,
+    class: "seg",
     role: "radiogroup",
     "aria-labelledby": id,
   });
@@ -163,7 +162,7 @@ export interface NumberOpts extends Base {
   onChange: (v: number | null) => void;
 }
 
-/** Number field; an empty field means "automatic" (null). Invalid input is ignored. */
+/** number field; an empty field means "automatic" (null). invalid input is ignored. */
 export function numberInput(o: NumberOpts): HTMLElement {
   const id = nextId();
   const input = h("input", {
@@ -213,7 +212,7 @@ export function button(
   label: string | Node,
   onClick: () => void,
   opts: {
-    kind?: "primary" | "ghost" | "plain";
+    kind?: "primary";
     tip?: string;
     aria?: string;
   } = {},
@@ -222,7 +221,7 @@ export function button(
     "button",
     {
       type: "button",
-      class: `btn btn-${opts.kind ?? "plain"}`,
+      class: `btn small${opts.kind === "primary" ? "" : " ghost"}`,
       onclick: onClick,
       "data-tip": opts.tip,
       "aria-label": opts.aria,

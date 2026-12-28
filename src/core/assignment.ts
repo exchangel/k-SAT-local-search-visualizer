@@ -1,5 +1,5 @@
 /**
- * Assignments as bit arrays. The string form "x1 x2 … xn" reads left to right, and its
+ * assignments as bit arrays. the string form "x1 x2 … xn" reads left to right, and its
  * integer index treats x1 as the most significant bit, so index order = lexicographic order.
  */
 export type Bits = Uint8Array;

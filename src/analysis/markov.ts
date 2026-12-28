@@ -1,9 +1,9 @@
 import { binom } from "../core/hamming";
 
 /**
- * The book's Markov chain for Schöning's walk: from state j > 0 go to j − 1 with probability 1/k
+ * the book's markov chain for schöning's walk: from state j > 0 go to j − 1 with probability 1/k
  * and to j + 1 with probability (k − 1)/k; state 0 (a solution) is absorbing.
- * Returns hit[s] = P(first arrival in state 0 after exactly s flips), s = 0 … steps.
+ * returns hit[s] = P(first arrival in state 0 after exactly s flips), s = 0 … steps.
  */
 export function hittingProbabilities(
   k: number,
@@ -32,7 +32,7 @@ export function hittingProbabilities(
   return hit;
 }
 
-/** Probability mass still walking (not absorbed) after `steps` flips. */
+/** probability mass still walking (not absorbed) after `steps` flips. */
 export function remainingMass(
   k: number,
   start: number[],
@@ -42,7 +42,7 @@ export function remainingMass(
   return start.reduce((a, b) => a + b, 0) - hit.reduce((a, b) => a + b, 0);
 }
 
-/** Distance of a uniformly random start from α₀: Binomial(n, 1/2). */
+/** distance of a uniformly random start from α₀: Binomial(n, 1/2). */
 export const binomialStart = (n: number): number[] =>
   Array.from({ length: n + 1 }, (_, j) => binom(n, j) / 2 ** n);
 
@@ -51,13 +51,13 @@ export const pointStart = (d: number): number[] =>
 
 /**
  * q = success probability of one run with L evaluations (L − 1 flips in between) from a uniformly
- * random start, in the Markov model. It is a lower bound for the real walk.
+ * random start, in the markov model. it is a lower bound for the real walk.
  */
 export function runSuccessProbability(n: number, k: number, L: number): number {
   const hit = hittingProbabilities(k, binomialStart(n), Math.max(0, L - 1));
   return hit.reduce((a, b) => a + b, 0);
 }
 
-/** Error bound of t independent runs: (1 − q)^t, computed in log space to stay accurate. */
+/** error bound of t independent runs: (1 − q)^t, computed in log space to stay accurate. */
 export const errorBound54 = (q: number, t: number): number =>
   Math.exp(t * Math.log1p(-q));

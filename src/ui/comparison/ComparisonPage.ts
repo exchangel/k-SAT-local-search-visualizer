@@ -17,6 +17,7 @@ import {
   toggle,
 } from "../components/controls";
 import { fmtInt, fmtNum, fmtSci, h, richText } from "../components/dom";
+import { fold } from "../components/fold";
 import { icon } from "../components/icons";
 import { openHelp } from "../help/help";
 
@@ -83,10 +84,6 @@ export class ComparisonPage {
   private runBtn: HTMLButtonElement | null = null;
   private drawQueued = false;
 
-  constructor() {
-    this.render();
-  }
-
   render(): void {
     const left = h(
       "aside",
@@ -119,7 +116,7 @@ export class ComparisonPage {
           "button",
           {
             type: "button",
-            class: "btn btn-ghost help-btn",
+            class: "btn ghost small help-btn",
             onclick: () => openHelp("compare"),
           },
           icon("help"),
@@ -217,14 +214,14 @@ export class ComparisonPage {
 
     this.runBtn = button("", () => this.start(), { kind: "primary" });
     this.runBtn.replaceChildren(icon("play"), t("cmp.run"));
-    const stopBtn = button("", () => this.stopRun(), { kind: "ghost" });
+    const stopBtn = button("", () => this.stopRun());
     stopBtn.replaceChildren(icon("stop"), t("cmp.stop"));
 
     return [
-      h(
-        "section",
-        { class: "panel" },
-        h("h2", {}, t("cmp.instance")),
+      fold(
+        "instances",
+        t("cmp.instance"),
+        false,
         segmented({
           label: t("cmp.instanceType"),
           tip: t("cmp.instanceType.tip"),
@@ -310,10 +307,10 @@ export class ComparisonPage {
           onChange: (v) => (c.seed = v ?? 1),
         }),
       ),
-      h(
-        "section",
-        { class: "panel" },
-        h("h2", {}, t("cmp.algos")),
+      fold(
+        "algorithms",
+        t("cmp.algos"),
+        false,
         slider({
           label: "c",
           tip: t("cmp.c.tip"),
@@ -355,7 +352,7 @@ export class ComparisonPage {
       ),
       h(
         "section",
-        { class: "panel" },
+        { class: "panel panel-run" },
         h("h2", {}, t("cmp.run.title")),
         numberInput({
           label: t("cmp.budget"),
@@ -544,8 +541,8 @@ export class ComparisonPage {
     if (!Number.isFinite(yMin)) yMin = 1;
     const empty = this.results.size === 0;
     const chart = lineChart({
-      width: Math.max(560, Math.min(980, this.plotEl.clientWidth || 860)),
-      height: 420,
+      width: Math.max(300, Math.min(980, this.plotEl.clientWidth || 860)),
+      height: this.plotEl.clientWidth < 500 ? 340 : 420,
       x: {
         min: ns[0] ?? 0,
         max: ns[ns.length - 1] ?? 1,
@@ -593,7 +590,7 @@ export class ComparisonPage {
       h(
         "p",
         { class: "plot-note" },
-        h("span", { class: "key key-dashed", style: "--c:var(--ink-2)" }),
+        h("span", { class: "key key-dashed", style: "--c:var(--ink-soft)" }),
         t("cmp.plot.legendTheory"),
         h("span", { class: "hollow-key" }),
         t("cmp.plot.legendAborted"),

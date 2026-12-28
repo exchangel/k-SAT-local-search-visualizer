@@ -5,7 +5,7 @@ import { t } from "../../../i18n";
 import { fmtInt, fmtNum, h } from "../../components/dom";
 import type { ViewCtx } from "./types";
 
-/** Covering code: blocks, size vs. Hamming bound, coverage check and the list of code words. */
+/** covering code: blocks, size vs. hamming bound, coverage check and the list of code words. */
 export function renderCode(el: HTMLElement, ctx: ViewCtx): void {
   const { session, index, entry } = ctx;
   const plan = session.plan;
@@ -21,31 +21,35 @@ export function renderCode(el: HTMLElement, ctx: ViewCtx): void {
   const cur = entry?.s.start ?? -1;
 
   const table = h(
-    "table",
-    { class: "data-table" },
+    "div",
+    { class: "table-wrap" },
     h(
-      "thead",
-      {},
+      "table",
+      { class: "data-table" },
       h(
-        "tr",
+        "thead",
         {},
-        [t("code.block"), t("code.len"), "R", "|C₀|", t("code.bound")].map(
-          (c) => h("th", {}, c),
-        ),
-      ),
-    ),
-    h(
-      "tbody",
-      {},
-      plan.blocks.map((b, i) =>
         h(
           "tr",
           {},
-          h("td", {}, String(i + 1)),
-          h("td", {}, String(b.len)),
-          h("td", {}, String(b.R)),
-          h("td", {}, fmtInt(b.code.length)),
-          h("td", {}, fmtInt(hammingBound(b.len, b.R))),
+          [t("code.block"), t("code.len"), "R", "|C₀|", t("code.bound")].map(
+            (c) => h("th", {}, c),
+          ),
+        ),
+      ),
+      h(
+        "tbody",
+        {},
+        plan.blocks.map((b, i) =>
+          h(
+            "tr",
+            {},
+            h("td", {}, String(i + 1)),
+            h("td", {}, String(b.len)),
+            h("td", {}, String(b.R)),
+            h("td", {}, fmtInt(b.code.length)),
+            h("td", {}, fmtInt(hammingBound(b.len, b.R))),
+          ),
         ),
       ),
     ),
@@ -102,17 +106,15 @@ export function renderCode(el: HTMLElement, ctx: ViewCtx): void {
   const list = h(
     "div",
     { class: "code-words" },
-    words
-      .slice(0, 256)
-      .map((w, i) =>
-        h(
-          "span",
-          {
-            class: `chip mono${i === cur ? " current" : i < used ? " used" : ""}`,
-          },
-          w,
-        ),
+    words.slice(0, 256).map((w, i) =>
+      h(
+        "span",
+        {
+          class: `chip mono${i === cur ? " current" : i < used ? " used" : ""}`,
+        },
+        w,
       ),
+    ),
     words.length > 256
       ? h("span", { class: "chip more" }, `+${words.length - 256}`)
       : null,

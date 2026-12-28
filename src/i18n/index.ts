@@ -26,7 +26,7 @@ export function setLang(l: Lang): void {
   try {
     localStorage.setItem(STORAGE_KEY, l);
   } catch {
-    // Storage may be blocked (private window); the choice then lasts for this session only.
+    // storage may be blocked (private window); the choice then lasts for this session only.
   }
   document.documentElement.lang = l;
   listeners.forEach((f) => f());
@@ -36,7 +36,7 @@ export const onLangChange = (f: () => void): void => {
   listeners.push(f);
 };
 
-/** Looks up a string and fills {placeholders}. */
+/** looks up a string and fills {placeholders}. */
 export function t(key: Key, params?: Record<string, string | number>): string {
   let s = DICTS[lang][key];
   if (params)

@@ -4,7 +4,7 @@ import { clauseText, hammingStr } from "../../format";
 import { nearestSolutionDistance } from "../../../core/solutions";
 import type { ViewCtx } from "./types";
 
-/** The assignment strip: α and α₀ as bit tiles, with the picked clause and the last flip marked. */
+/** the assignment strip: α and α₀ as bit tiles, with the picked clause and the last flip marked. */
 export function renderStrip(el: HTMLElement, ctx: ViewCtx): void {
   const { session, entry } = ctx;
   const n = session.formula.n;

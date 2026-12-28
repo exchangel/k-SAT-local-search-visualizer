@@ -2,9 +2,9 @@ import type { Formula } from "./formula";
 import type { Rng } from "./prng";
 
 /**
- * Incremental evaluator: each clause keeps the number of its true literals and each variable
+ * incremental evaluator: each clause keeps the number of its true literals and each variable
  * the list of its occurrences, so a flip costs O(occurrences) and "is α a solution?" is O(1).
- * This is the polynomial factor that O* hides.
+ * this is the polynomial factor that O* hides.
  */
 export class Evaluator {
   readonly n: number;
@@ -83,7 +83,7 @@ export class Evaluator {
     this.falsePos[ci] = -1;
   }
 
-  /** Flips x_{v+1} (v is 0-based). */
+  /** flips x_{v+1} (v is 0-based). */
   flip(v: number): void {
     const wasOne = this.alpha[v] === 1;
     this.alpha[v] = wasOne ? 0 : 1;
@@ -110,7 +110,7 @@ export class Evaluator {
     );
   }
 
-  /** The falsified clause with the smallest index (the book's "first" clause). */
+  /** the falsified clause with the smallest index (the book's "first" clause). */
   firstFalse(): number {
     let best = -1;
     for (let i = 0; i < this.numFalse; i++) {
@@ -124,7 +124,7 @@ export class Evaluator {
     return this.numFalse === 0 ? -1 : this.falseList[rng.int(this.numFalse)];
   }
 
-  /** Falsified clause with the fewest flippable literals (ties: smallest index). */
+  /** falsified clause with the fewest flippable literals (ties: smallest index). */
   shortestFalse(frozen: Uint8Array | null): number {
     let best = -1;
     let bestLen = Infinity;

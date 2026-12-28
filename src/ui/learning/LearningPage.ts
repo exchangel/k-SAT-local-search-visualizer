@@ -1,8 +1,9 @@
-import { ALGO_IDS, type AlgoId } from "../../algorithms";
+import type { AlgoId } from "../../algorithms";
 import { nearestSolutionDistance } from "../../core/solutions";
 import { t, type Key } from "../../i18n";
 import { toggle } from "../components/controls";
 import { fmtInt, h } from "../components/dom";
+import { fold } from "../components/fold";
 import { icon } from "../components/icons";
 import { hammingStr } from "../format";
 import { EXPERIMENTS, openHelp } from "../help/help";
@@ -32,15 +33,6 @@ import { renderTree } from "./views/tree";
 import type { ViewCtx } from "./views/types";
 import { renderWalk } from "./views/walk";
 
-const TABS: LearnTab[] = [...ALGO_IDS, "theory"];
-const TAB_SHORT: Record<LearnTab, Key> = {
-  naive: "tab.naive",
-  "ls-fixed": "tab.ls-fixed",
-  "ls-random": "tab.ls-random",
-  "ls-code": "tab.ls-code",
-  schoening: "tab.schoening",
-  theory: "tab.theory",
-};
 const SPEEDS = [0.5, 1, 2, 4, 8, 16, 40];
 const LOG_WINDOW = 150;
 
@@ -73,7 +65,6 @@ export class LearningPage {
 
   constructor() {
     this.session = buildSession(this.settings);
-    this.render();
     let resizeTimer = 0;
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);
@@ -85,21 +76,15 @@ export class LearningPage {
     return this.settings.tab !== "theory";
   }
 
-  /** Mutates the settings and reruns the algorithm. */
+  /** mutates the settings and reruns the algorithm. */
   private update = (
     mutate: (s: LearnSettings) => void,
     rebuildParams = false,
   ): void => {
     const before =
       JSON.stringify(this.settings.instance) + this.settings.target;
-    const tabBefore = this.settings.tab;
     mutate(this.settings);
     this.stop();
-    if (this.settings.tab !== tabBefore) {
-      this.recompute();
-      this.render();
-      return;
-    }
     this.recompute();
     const instanceChanged =
       before !== JSON.stringify(this.settings.instance) + this.settings.target;
@@ -127,37 +112,15 @@ export class LearningPage {
     this.render();
   }
 
-  /** Full layout (tab, language or experiment change). */
+  /** full layout (tab, language or experiment change). */
   render(): void {
     this.stop();
-    const tabs = h(
-      "nav",
-      { class: "algo-tabs", "aria-label": t("tabs.aria") },
-      TABS.map((id) =>
-        h(
-          "button",
-          {
-            type: "button",
-            class: "algo-tab",
-            "aria-current": id === this.settings.tab ? "page" : undefined,
-            "data-tip": t(
-              id === "theory" ? "algo.theory" : (`algo.${id}` as Key),
-            ),
-            onclick: () =>
-              id !== this.settings.tab && this.update((s) => (s.tab = id)),
-          },
-          h("span", { class: "tab-sec" }, t(`tab.sec.${id}` as Key)),
-          h("span", { class: "tab-name" }, t(TAB_SHORT[id])),
-        ),
-      ),
-    );
-
     if (!this.isAlgo()) {
       const helpBtn = h(
         "button",
         {
           type: "button",
-          class: "btn btn-ghost help-btn",
+          class: "btn ghost small help-btn",
           onclick: () => openHelp("theory"),
         },
         icon("help"),
@@ -165,7 +128,6 @@ export class LearningPage {
       );
       const body = h("div", { class: "theory-body" });
       this.el.replaceChildren(
-        tabs,
         h(
           "div",
           { class: "theory-head" },
@@ -204,7 +166,7 @@ export class LearningPage {
       "button",
       {
         type: "button",
-        class: "btn btn-ghost help-btn",
+        class: "btn ghost small help-btn",
         "data-tip": t("help.open.tip"),
         onclick: () => openHelp(algo, () => this.loadExperiment(algo)),
       },
@@ -247,28 +209,12 @@ export class LearningPage {
         h("h2", {}, t("panel.now")),
         this.refs.narration,
       ),
-      h(
-        "section",
-        { class: "panel" },
-        h("h2", {}, t("panel.code")),
-        this.refs.code,
-      ),
-      h(
-        "section",
-        { class: "panel" },
-        h("h2", {}, t("panel.vars")),
-        this.refs.vars,
-      ),
-      h(
-        "section",
-        { class: "panel panel-log" },
-        h("h2", {}, t("panel.log")),
-        this.refs.log,
-      ),
+      fold("code", t("panel.code"), false, this.refs.code),
+      fold("vars", t("panel.vars"), false, this.refs.vars),
+      fold("log", t("panel.log"), false, this.refs.log),
     );
 
     this.el.replaceChildren(
-      tabs,
       h("div", { class: "learn-grid" }, left, main, right),
       this.transport(),
     );
@@ -306,32 +252,18 @@ export class LearningPage {
     };
     this.formulaList = buildFormulaList(this.session);
     left.replaceChildren(
-      h(
-        "section",
-        { class: "panel" },
-        h("h2", {}, t("panel.instance")),
-        buildInstanceControls(api),
-      ),
-      h(
-        "section",
-        { class: "panel panel-formula" },
-        h(
-          "h2",
-          {},
-          t("panel.formula", {
-            n: this.session.formula.n,
-            m: this.session.formula.clauses.length,
-            k: this.session.k,
-          }),
-        ),
+      fold("instance", t("panel.instance"), false, buildInstanceControls(api)),
+      fold(
+        "formula",
+        t("panel.formula", {
+          n: this.session.formula.n,
+          m: this.session.formula.clauses.length,
+          k: this.session.k,
+        }),
+        false,
         this.formulaList.el,
       ),
-      h(
-        "section",
-        { class: "panel" },
-        h("h2", {}, t("panel.solutions")),
-        buildSolutions(api),
-      ),
+      fold("solutions", t("panel.solutions"), false, buildSolutions(api)),
     );
   }
 
@@ -383,7 +315,7 @@ export class LearningPage {
     this.refs.code.replaceChildren(block(main), sub ? block(sub) : "");
   }
 
-  /** Renders everything that depends on the current event index. */
+  /** renders everything that depends on the current event index. */
   private show(): void {
     if (!this.isAlgo()) return;
     const { session } = this;
@@ -556,7 +488,7 @@ export class LearningPage {
         "button",
         {
           type: "button",
-          class: "btn btn-icon",
+          class: `btn ghost small btn-icon tr-${name}`,
           "aria-label": t(label),
           "data-tip": t(label),
           onclick: fn,
@@ -565,7 +497,7 @@ export class LearningPage {
       );
     this.refs.playBtn = h("button", {
       type: "button",
-      class: "btn btn-play",
+      class: "btn small btn-play",
       onclick: () => this.togglePlay(),
     });
     this.refs.counter = h("span", { class: "counter", "aria-live": "off" });
@@ -672,7 +604,7 @@ export class LearningPage {
     } else this.play();
   }
 
-  /** Keyboard shortcuts while the learning page is visible. */
+  /** keyboard shortcuts while the learning page is visible. */
   handleKey(e: KeyboardEvent): void {
     if (!this.isAlgo()) return;
     const target = e.target as HTMLElement;
@@ -692,7 +624,12 @@ export class LearningPage {
     e.preventDefault();
   }
 
-  get currentTab(): LearnTab {
-    return this.settings.tab;
+  /** shows an algorithm or the theory page. */
+  open(tab: LearnTab): void {
+    if (tab !== this.settings.tab) {
+      this.settings.tab = tab;
+      this.recompute();
+    }
+    this.render();
   }
 }
