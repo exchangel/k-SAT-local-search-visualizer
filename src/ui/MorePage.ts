@@ -1,6 +1,7 @@
 import { getLang, setLang, t, type Key, type Lang } from "../i18n";
 import { h } from "./components/dom";
 import { openHelp } from "./help/help";
+import { madeBy } from "./madeBy";
 import { HASH } from "./route";
 
 const LANGS: [Lang, string][] = [
@@ -62,5 +63,6 @@ export function morePage(): HTMLElement {
     ),
     h("h2", {}, t("more.book")),
     h("p", {}, t("more.book.text")),
+    madeBy(),
   );
 }
