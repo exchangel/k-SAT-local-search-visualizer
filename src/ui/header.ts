@@ -4,7 +4,7 @@ import { h, s } from "./components/dom";
 import { HASH, type Page } from "./route";
 
 const LOGO =
-  '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="14" r="7"/><circle cx="13" cy="48" r="7"/><circle cx="51" cy="48" r="7" fill="#1e2a22"/><path d="M28 20L17 42M36 20L47 42M20 48H44"/></svg>';
+  '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="14" r="7"/><circle cx="13" cy="48" r="7"/><circle cx="51" cy="48" r="7" fill="#2c232e"/><path d="M28 20L17 42M36 20L47 42M20 48H44"/></svg>';
 
 /** the section number of the book stands in for an icon. */
 const MENU: Page[] = [...ALGO_IDS, "more"];
