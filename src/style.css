@@ -1063,6 +1063,13 @@ details.panel:not([open]) {
 }
 
 /* one column. the step comes first, then the settings and drawings, the formula last. */
+/* room for the version next to the six pages */
+@media (min-width: 820px) and (max-width: 899px) {
+  .menu > * {
+    padding: 0 12px;
+  }
+}
+
 @media (max-width: 1099px) {
   .learn-grid,
   .compare {
